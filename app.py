@@ -2,8 +2,8 @@
 
     .venv/bin/streamlit run app.py
 
-Upload a CSV, describe it, say what you want the cleaned data for —
-the agents profile, propose, veto, and execute, then hand you the report.
+Two views: HOME (upload, describe, choose intent, run) and RESULTS
+(a dedicated page with the verdict summary, downloads, and back-to-home).
 """
 import contextlib
 import io
@@ -66,56 +66,124 @@ div[data-testid="stMetric"] {
   border: 1px solid rgba(120,120,140,.25);
   animation: fadeUp .5s ease;
 }
+.results-hero {
+  background: linear-gradient(270deg, #1baf7a, #2a78d6, #1baf7a);
+  background-size: 400% 400%;
+  animation: gradientShift 10s ease infinite;
+  border-radius: 18px; padding: 26px 30px; margin-bottom: 14px;
+  color: #ffffff;
+}
+.results-hero h1 { margin: 0 0 4px 0; font-size: 26px; }
+.results-hero p { margin: 0; opacity: .92; font-size: 14.5px; }
 </style>
 """, unsafe_allow_html=True)
 
-st.markdown("""
-<div class="hero">
-  <h1>🧹 Self-Auditing Data Pipeline</h1>
-  <p>Multi-agent cleaning that is designed to say <b>no</b> — every fix is
-  measured on a copy of your data first, and harmful ones get vetoed with
-  the number that proves it.</p>
-</div>
-""", unsafe_allow_html=True)
+if "view" not in st.session_state:
+    st.session_state.view = "home"
 
-# ---- inputs ----------------------------------------------------------------
-uploaded = st.file_uploader("Upload a CSV", type="csv")
 
-df_preview = None
-if uploaded is not None:
-    df_preview = pd.read_csv(uploaded)
-    st.caption(f"{len(df_preview)} rows × {df_preview.shape[1]} columns")
-    st.dataframe(df_preview.head(5), width="stretch")
+def _go_home() -> None:
+    st.session_state.view = "home"
+    st.session_state.pop("result", None)
 
-description = st.text_area(
-    "Describe this dataset (optional but recommended)",
-    placeholder=("e.g. Customer export from our CRM. 'cust_id' is an "
-                 "identifier — don't impute it. 'mrr' is monthly revenue "
-                 "in cents."),
-    help="Sent to every agent — column meanings and known quirks make "
-         "proposals noticeably smarter.")
 
-col_a, col_b = st.columns(2)
-with col_a:
-    intent_key = st.selectbox(
-        "What do you want?", options=list(INTENTS),
-        format_func=lambda k: INTENTS[k]["label"])
-with col_b:
-    target_options = ["(no target column)"] + (
-        list(df_preview.columns) if df_preview is not None else [])
-    target_choice = st.selectbox(
-        "Target / label column", options=target_options,
-        help="The column a model would predict. Leave unset for "
-             "visualization/analysis datasets.")
+# ============================================================== RESULTS ====
+def results_view() -> None:
+    r = st.session_state["result"]
 
-goal = st.text_input("Goal in one sentence (optional)",
-                     placeholder="e.g. prep for a churn model")
+    if st.session_state.pop("celebrate", False):
+        st.balloons()
 
-run = st.button("Run the pipeline", disabled=uploaded is None,
-                width="stretch")
+    st.markdown(f"""
+    <div class="results-hero">
+      <h1>✅ Cleaning complete</h1>
+      <p>{r['dataset_name']} · {r['n_fixes']} fixes proposed —
+      <b>{r['applied']} applied, {r['vetoed']} vetoed</b>. Vetoed fixes were
+      never applied to your data; every reason cites a measured number.</p>
+    </div>
+    """, unsafe_allow_html=True)
 
-# ---- run -------------------------------------------------------------------
-if run and df_preview is not None:
+    m1, m2, m3, m4 = st.columns(4)
+    m1.metric("Proposed", r["n_fixes"])
+    m2.metric("Applied", r["applied"])
+    m3.metric("Vetoed", r["vetoed"])
+    m4.metric("Rows", f"{r['rows_before']} → {r['rows_after']}")
+
+    st.subheader("Downloads")
+    d1, d2, d3 = st.columns(3)
+    with d1:
+        st.download_button("⬇ Report (HTML)",
+                           Path(r["report_html"]).read_bytes(),
+                           file_name=f"cleaning_report_{r['run_id']}.html",
+                           mime="text/html", width="stretch")
+    with d2:
+        st.download_button("⬇ Report (Markdown)",
+                           Path(r["report_md"]).read_bytes(),
+                           file_name=f"cleaning_report_{r['run_id']}.md",
+                           mime="text/markdown", width="stretch")
+    with d3:
+        st.download_button("⬇ Cleaned CSV",
+                           Path(r["cleaned_csv"]).read_bytes(),
+                           file_name=Path(r["cleaned_csv"]).name,
+                           mime="text/csv", width="stretch")
+
+    st.button("← Back to home", on_click=_go_home, width="stretch")
+
+    with st.expander("Preview the report here instead of downloading"):
+        st.components.v1.html(Path(r["report_html"]).read_text(),
+                              height=1200, scrolling=True)
+    with st.expander("Raw run output"):
+        st.code(r["stdout"])
+
+
+# ================================================================= HOME ====
+def home_view() -> None:
+    st.markdown("""
+    <div class="hero">
+      <h1>🧹 Self-Auditing Data Pipeline</h1>
+      <p>Multi-agent cleaning that is designed to say <b>no</b> — every fix
+      is measured on a copy of your data first, and harmful ones get vetoed
+      with the number that proves it.</p>
+    </div>
+    """, unsafe_allow_html=True)
+
+    uploaded = st.file_uploader("Upload a CSV", type="csv")
+
+    df_preview = None
+    if uploaded is not None:
+        df_preview = pd.read_csv(uploaded)
+        st.caption(f"{len(df_preview)} rows × {df_preview.shape[1]} columns")
+        st.dataframe(df_preview.head(5), width="stretch")
+
+    description = st.text_area(
+        "Describe this dataset (optional but recommended)",
+        placeholder=("e.g. Customer export from our CRM. 'cust_id' is an "
+                     "identifier — don't impute it. 'mrr' is monthly "
+                     "revenue in cents."),
+        help="Sent to every agent — column meanings and known quirks make "
+             "proposals noticeably smarter.")
+
+    col_a, col_b = st.columns(2)
+    with col_a:
+        intent_key = st.selectbox(
+            "What do you want?", options=list(INTENTS),
+            format_func=lambda k: INTENTS[k]["label"])
+    with col_b:
+        target_options = ["(no target column)"] + (
+            list(df_preview.columns) if df_preview is not None else [])
+        target_choice = st.selectbox(
+            "Target / label column", options=target_options,
+            help="The column a model would predict. Leave unset for "
+                 "visualization/analysis datasets.")
+
+    goal = st.text_input("Goal in one sentence (optional)",
+                         placeholder="e.g. prep for a churn model")
+
+    run = st.button("Run the pipeline", disabled=uploaded is None,
+                    width="stretch")
+    if not (run and df_preview is not None):
+        return
+
     uploads = Path("uploads")
     uploads.mkdir(exist_ok=True)
     csv_path = uploads / f"{int(time.time())}_{uploaded.name}"
@@ -143,43 +211,29 @@ if run and df_preview is not None:
             st.code(captured.getvalue())
         st.stop()
 
-    # ---- results -----------------------------------------------------------
-    n = {k: sum(1 for v in pipe.verdicts if v.verdict == k)
-         for k in ("APPROVE", "VETO", "REVISE")}
+    n_veto = sum(1 for v in pipe.verdicts if v.verdict == "VETO")
     applied = sum(1 for r in pipe.exec_records if r.get("applied"))
+    st.session_state["result"] = {
+        "run_id": pipe.run_id,
+        "dataset_name": uploaded.name,
+        "n_fixes": len(pipe.fixes),
+        "applied": applied,
+        "vetoed": n_veto,
+        "rows_before": len(pipe.profiler.df),
+        "rows_after": len(pipe.cleaned),
+        "report_html": f"reports/report_{pipe.run_id}.html",
+        "report_md": f"reports/report_{pipe.run_id}.md",
+        "cleaned_csv": str(csv_path.with_name(csv_path.stem
+                                              + "_cleaned.csv")),
+        "stdout": captured.getvalue(),
+    }
+    st.session_state.view = "results"
+    st.session_state.celebrate = True
+    st.rerun()
 
-    st.markdown(f"""
-    <div class="verdict-banner"><b>{len(pipe.fixes)} fixes proposed —
-    {applied} applied, {n['VETO']} vetoed.</b> Vetoed fixes were never
-    applied to your data; every reason cites a measured number.</div>
-    """, unsafe_allow_html=True)
 
-    m1, m2, m3, m4 = st.columns(4)
-    m1.metric("Proposed", len(pipe.fixes))
-    m2.metric("Applied", applied)
-    m3.metric("Vetoed", n["VETO"])
-    m4.metric("Rows", f"{len(pipe.profiler.df)} → {len(pipe.cleaned)}")
-
-    report_html = Path(f"reports/report_{pipe.run_id}.html")
-    report_md = Path(f"reports/report_{pipe.run_id}.md")
-    cleaned_path = csv_path.with_name(csv_path.stem + "_cleaned.csv")
-
-    d1, d2, d3 = st.columns(3)
-    with d1:
-        st.download_button("⬇ Report (HTML)", report_html.read_bytes(),
-                           file_name=f"cleaning_report_{pipe.run_id}.html",
-                           mime="text/html", width="stretch")
-    with d2:
-        st.download_button("⬇ Report (Markdown)", report_md.read_bytes(),
-                           file_name=f"cleaning_report_{pipe.run_id}.md",
-                           mime="text/markdown", width="stretch")
-    with d3:
-        st.download_button("⬇ Cleaned CSV", cleaned_path.read_bytes(),
-                           file_name=cleaned_path.name, mime="text/csv",
-                           width="stretch")
-
-    with st.expander("Full report preview", expanded=True):
-        st.components.v1.html(report_html.read_text(), height=1400,
-                              scrolling=True)
-    with st.expander("Raw run output"):
-        st.code(captured.getvalue())
+# ---- router ----------------------------------------------------------------
+if st.session_state.view == "results" and "result" in st.session_state:
+    results_view()
+else:
+    home_view()
