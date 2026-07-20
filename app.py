@@ -78,8 +78,14 @@ div[data-testid="stMetric"] {
 </style>
 """, unsafe_allow_html=True)
 
+# cost guards for public deployments — each run spends the host's API credit
+MAX_UPLOAD_MB = 2
+MAX_ROWS = 5000
+MAX_RUNS_PER_SESSION = 3
+
 if "view" not in st.session_state:
     st.session_state.view = "home"
+    st.session_state.runs_used = 0
 
 
 def _go_home() -> None:
@@ -145,11 +151,22 @@ def home_view() -> None:
     </div>
     """, unsafe_allow_html=True)
 
-    uploaded = st.file_uploader("Upload a CSV", type="csv")
+    uploaded = st.file_uploader(
+        "Upload a CSV", type="csv",
+        help=f"Up to {MAX_UPLOAD_MB} MB / {MAX_ROWS:,} rows")
 
     df_preview = None
     if uploaded is not None:
+        if uploaded.size > MAX_UPLOAD_MB * 1024 * 1024:
+            st.error(f"File is over the {MAX_UPLOAD_MB} MB limit for this "
+                     "demo. Run the pipeline locally for larger files.")
+            return
         df_preview = pd.read_csv(uploaded)
+        if len(df_preview) > MAX_ROWS:
+            st.error(f"Dataset has {len(df_preview):,} rows — over the "
+                     f"{MAX_ROWS:,}-row limit for this demo. Run the "
+                     "pipeline locally for larger files.")
+            return
         st.caption(f"{len(df_preview)} rows × {df_preview.shape[1]} columns")
         st.dataframe(df_preview.head(5), width="stretch")
 
@@ -177,10 +194,17 @@ def home_view() -> None:
     goal = st.text_input("Goal in one sentence (optional)",
                          placeholder="e.g. prep for a churn model")
 
+    if st.session_state.runs_used >= MAX_RUNS_PER_SESSION:
+        st.warning(f"Demo limit reached ({MAX_RUNS_PER_SESSION} runs per "
+                   "session). Clone the repo to run it locally with your "
+                   "own API key.")
+        return
+
     run = st.button("Run the pipeline", disabled=uploaded is None,
                     width="stretch")
     if not (run and df_preview is not None):
         return
+    st.session_state.runs_used += 1
 
     uploads = Path("uploads")
     uploads.mkdir(exist_ok=True)
