@@ -1,4 +1,7 @@
 .env
 .venv/
 __pycache__/
-logs/*.json
+logs/
+reports/
+data/*_cleaned.csv
+uploads/

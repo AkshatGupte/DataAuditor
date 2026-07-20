@@ -1,0 +1,720 @@
+{
+  "run_id": "20260720_232414",
+  "dataset": "data/titanic.csv",
+  "goal": "prep for a survival prediction model",
+  "target": "survived",
+  "transitions": [
+    {
+      "ts": "23:24:14",
+      "node": "profile",
+      "event": "enter"
+    },
+    {
+      "ts": "23:24:33",
+      "node": "profile",
+      "event": "report",
+      "findings": [
+        {
+          "finding_id": "F1",
+          "issue_type": "missingness",
+          "columns": [
+            "deck"
+          ],
+          "severity": "high",
+          "summary": "The deck column has 688 missing entries (77.22%), severely limiting its usability."
+        },
+        {
+          "finding_id": "F2",
+          "issue_type": "missingness",
+          "columns": [
+            "age"
+          ],
+          "severity": "medium",
+          "summary": "The age column is missing 177 values (19.87%), which could bias model estimates."
+        },
+        {
+          "finding_id": "F3",
+          "issue_type": "other",
+          "columns": [
+            "survived"
+          ],
+          "severity": "medium",
+          "summary": "The target class 'survived' has an imbalance ratio of 1.61, which may affect model performance."
+        },
+        {
+          "finding_id": "F4",
+          "issue_type": "outliers",
+          "columns": [
+            "age"
+          ],
+          "severity": "medium",
+          "summary": "The age column has 11 outliers (1.23%) above the upper bound of 64.81, potentially distorting model outcomes."
+        },
+        {
+          "finding_id": "F5",
+          "issue_type": "outliers",
+          "columns": [
+            "sibsp"
+          ],
+          "severity": "medium",
+          "summary": "The sibsp column contains 46 outliers (5.16%) above 2.5, which may affect analyses of family size."
+        },
+        {
+          "finding_id": "F6",
+          "issue_type": "outliers",
+          "columns": [
+            "parch"
+          ],
+          "severity": "medium",
+          "summary": "The parch column has 213 outliers (23.91%), including several values above 0, which could skew results."
+        },
+        {
+          "finding_id": "F7",
+          "issue_type": "outliers",
+          "columns": [
+            "fare"
+          ],
+          "severity": "medium",
+          "summary": "The fare column contains 116 outliers (13.02%) over 65.63, which may skew fare-related analyses."
+        },
+        {
+          "finding_id": "F8",
+          "issue_type": "missingness",
+          "columns": [
+            "embarked",
+            "embark_town"
+          ],
+          "severity": "low",
+          "summary": "The embarked and embark_town columns each have 2 missing values (0.22%), a minor cosmetic issue."
+        }
+      ]
+    },
+    {
+      "ts": "23:24:33",
+      "node": "profile",
+      "event": "exit",
+      "next": "propose"
+    },
+    {
+      "ts": "23:24:33",
+      "node": "propose",
+      "event": "enter"
+    },
+    {
+      "ts": "23:25:01",
+      "node": "propose",
+      "event": "fixes",
+      "count": 10
+    },
+    {
+      "ts": "23:25:01",
+      "node": "propose",
+      "event": "exit",
+      "next": "review"
+    },
+    {
+      "ts": "23:25:01",
+      "node": "review",
+      "event": "enter"
+    },
+    {
+      "ts": "23:25:11",
+      "node": "review",
+      "event": "verdicts",
+      "counts": {
+        "VETO": 1,
+        "APPROVE": 1
+      },
+      "revise": 0
+    },
+    {
+      "ts": "23:25:11",
+      "node": "review",
+      "event": "exit",
+      "next": "execute"
+    },
+    {
+      "ts": "23:25:11",
+      "node": "execute",
+      "event": "enter"
+    },
+    {
+      "ts": "23:25:11",
+      "node": "execute",
+      "event": "applied",
+      "records": [
+        {
+          "step": 1,
+          "fix_id": "FIX03",
+          "fix": "imputation/median on age",
+          "rows_before": 891,
+          "applied": true,
+          "rows_after": 891,
+          "snapshot": "logs/run_20260720_232414_snapshots/01_FIX03.csv"
+        },
+        {
+          "step": 2,
+          "fix_id": "FIX07",
+          "fix": "outlier_handling/cap_to_iqr on age",
+          "rows_before": 891,
+          "applied": true,
+          "rows_after": 891,
+          "snapshot": "logs/run_20260720_232414_snapshots/02_FIX07.csv"
+        },
+        {
+          "step": 3,
+          "fix_id": "FIX08",
+          "fix": "outlier_handling/cap_to_iqr on sibsp",
+          "rows_before": 891,
+          "applied": true,
+          "rows_after": 891,
+          "snapshot": "logs/run_20260720_232414_snapshots/03_FIX08.csv"
+        },
+        {
+          "step": 4,
+          "fix_id": "FIX10",
+          "fix": "outlier_handling/cap_to_iqr on fare",
+          "rows_before": 891,
+          "applied": true,
+          "rows_after": 891,
+          "snapshot": "logs/run_20260720_232414_snapshots/04_FIX10.csv"
+        }
+      ]
+    },
+    {
+      "ts": "23:25:11",
+      "node": "execute",
+      "event": "exit",
+      "next": "report"
+    },
+    {
+      "ts": "23:25:11",
+      "node": "report",
+      "event": "enter"
+    },
+    {
+      "ts": "23:25:11",
+      "node": "report",
+      "event": "generated",
+      "html": "reports/report_20260720_232414.html",
+      "md": "reports/report_20260720_232414.md"
+    },
+    {
+      "ts": "23:25:11",
+      "node": "report",
+      "event": "exit",
+      "next": "done"
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "F1",
+      "issue_type": "missingness",
+      "columns": [
+        "deck"
+      ],
+      "severity": "high",
+      "summary": "The deck column has 688 missing entries (77.22%), severely limiting its usability."
+    },
+    {
+      "finding_id": "F2",
+      "issue_type": "missingness",
+      "columns": [
+        "age"
+      ],
+      "severity": "medium",
+      "summary": "The age column is missing 177 values (19.87%), which could bias model estimates."
+    },
+    {
+      "finding_id": "F3",
+      "issue_type": "other",
+      "columns": [
+        "survived"
+      ],
+      "severity": "medium",
+      "summary": "The target class 'survived' has an imbalance ratio of 1.61, which may affect model performance."
+    },
+    {
+      "finding_id": "F4",
+      "issue_type": "outliers",
+      "columns": [
+        "age"
+      ],
+      "severity": "medium",
+      "summary": "The age column has 11 outliers (1.23%) above the upper bound of 64.81, potentially distorting model outcomes."
+    },
+    {
+      "finding_id": "F5",
+      "issue_type": "outliers",
+      "columns": [
+        "sibsp"
+      ],
+      "severity": "medium",
+      "summary": "The sibsp column contains 46 outliers (5.16%) above 2.5, which may affect analyses of family size."
+    },
+    {
+      "finding_id": "F6",
+      "issue_type": "outliers",
+      "columns": [
+        "parch"
+      ],
+      "severity": "medium",
+      "summary": "The parch column has 213 outliers (23.91%), including several values above 0, which could skew results."
+    },
+    {
+      "finding_id": "F7",
+      "issue_type": "outliers",
+      "columns": [
+        "fare"
+      ],
+      "severity": "medium",
+      "summary": "The fare column contains 116 outliers (13.02%) over 65.63, which may skew fare-related analyses."
+    },
+    {
+      "finding_id": "F8",
+      "issue_type": "missingness",
+      "columns": [
+        "embarked",
+        "embark_town"
+      ],
+      "severity": "low",
+      "summary": "The embarked and embark_town columns each have 2 missing values (0.22%), a minor cosmetic issue."
+    }
+  ],
+  "fixes": [
+    {
+      "fix_id": "FIX01",
+      "target_column": "deck",
+      "fix_type": "imputation",
+      "method": "drop_rows",
+      "params": {},
+      "rationale": "The deck column has 688 missing entries (77.22%), severely limiting its usability.",
+      "responds_to": "F1",
+      "source_stat": "missingness: deck 77.22%"
+    },
+    {
+      "fix_id": "FIX02",
+      "target_column": "deck",
+      "fix_type": "imputation",
+      "method": "drop_rows",
+      "params": {},
+      "rationale": "The deck column has 688 missing entries (77.22%), severely limiting its usability.",
+      "responds_to": "F1",
+      "source_stat": "missingness: deck 77.22%"
+    },
+    {
+      "fix_id": "FIX03",
+      "target_column": "age",
+      "fix_type": "imputation",
+      "method": "median",
+      "params": {
+        "strategy": "median"
+      },
+      "rationale": "The age column is missing 177 values (19.87%), which could bias model estimates.",
+      "responds_to": "F2",
+      "source_stat": "missingness: age 19.87%"
+    },
+    {
+      "fix_id": "FIX04",
+      "target_column": "age",
+      "fix_type": "imputation",
+      "method": "drop_rows",
+      "params": {},
+      "rationale": "The age column is missing 177 values (19.87%), which could bias model estimates.",
+      "responds_to": "F2",
+      "source_stat": "missingness: age 19.87%"
+    },
+    {
+      "fix_id": "FIX07",
+      "target_column": "age",
+      "fix_type": "outlier_handling",
+      "method": "cap_to_iqr",
+      "params": {
+        "upper_bound": 64.81
+      },
+      "rationale": "The age column has 11 outliers (1.23%) above the upper bound of 64.81, potentially distorting model outcomes.",
+      "responds_to": "F4",
+      "source_stat": "outliers: age 1.23%"
+    },
+    {
+      "fix_id": "FIX08",
+      "target_column": "sibsp",
+      "fix_type": "outlier_handling",
+      "method": "cap_to_iqr",
+      "params": {
+        "upper_bound": 2.5
+      },
+      "rationale": "The sibsp column contains 46 outliers (5.16%) above 2.5, which may affect analyses of family size.",
+      "responds_to": "F5",
+      "source_stat": "outliers: sibsp 5.16%"
+    },
+    {
+      "fix_id": "FIX09",
+      "target_column": "parch",
+      "fix_type": "outlier_handling",
+      "method": "cap_to_iqr",
+      "params": {
+        "upper_bound": 0.0
+      },
+      "rationale": "The parch column has 213 outliers (23.91%), including several values above 0, which could skew results.",
+      "responds_to": "F6",
+      "source_stat": "outliers: parch 23.91%"
+    },
+    {
+      "fix_id": "FIX10",
+      "target_column": "fare",
+      "fix_type": "outlier_handling",
+      "method": "cap_to_iqr",
+      "params": {
+        "upper_bound": 65.63
+      },
+      "rationale": "The fare column contains 116 outliers (13.02%) over 65.63, which may skew fare-related analyses.",
+      "responds_to": "F7",
+      "source_stat": "outliers: fare 13.02%"
+    },
+    {
+      "fix_id": "FIX11",
+      "target_column": "embarked",
+      "fix_type": "imputation",
+      "method": "drop_rows",
+      "params": {},
+      "rationale": "The embarked column has 2 missing values (0.22%), a minor cosmetic issue.",
+      "responds_to": "F8",
+      "source_stat": "missingness: embarked 0.22%"
+    },
+    {
+      "fix_id": "FIX12",
+      "target_column": "embark_town",
+      "fix_type": "imputation",
+      "method": "drop_rows",
+      "params": {},
+      "rationale": "The embark_town column has 2 missing values (0.22%), a minor cosmetic issue.",
+      "responds_to": "F8",
+      "source_stat": "missingness: embark_town 0.22%"
+    }
+  ],
+  "verdicts": [
+    {
+      "fix_id": "FIX01",
+      "verdict": "VETO",
+      "reason": "This fix drops rows, resulting in a minority_pct_before of 38.38% reducing to 33%, which is a drop of nearly 5 percentage points far exceeding the acceptable threshold of ~1.5 percentage points.",
+      "revision_note": null
+    },
+    {
+      "fix_id": "FIX02",
+      "verdict": "VETO",
+      "reason": "This fix drops rows, resulting in a minority_pct_before of 38.38% reducing to 33%, which is a drop of nearly 5 percentage points far exceeding the acceptable threshold of ~1.5 percentage points.",
+      "revision_note": null
+    },
+    {
+      "fix_id": "FIX03",
+      "verdict": "APPROVE",
+      "reason": "This fix imputes missing values using the median and retains the minority percentage at 38.38%, making it a safe choice for addressing missing data without shifting the target distribution.",
+      "revision_note": null
+    },
+    {
+      "fix_id": "FIX04",
+      "verdict": "VETO",
+      "reason": "This fix drops rows leading to a minority_pct_before of 38.38% increasing to 40.62%, indicating a composition shift that exceeds the acceptable threshold of ~2 pp.",
+      "revision_note": null
+    },
+    {
+      "fix_id": "FIX07",
+      "verdict": "APPROVE",
+      "reason": "This fix caps outliers in the age column, maintaining the same row count and minority percentage at 38.38%, while slightly adjusting the mean age from 29.699 to 29.623.",
+      "revision_note": null
+    },
+    {
+      "fix_id": "FIX08",
+      "verdict": "APPROVE",
+      "reason": "This fix caps outliers in the sibsp column, maintaining the minority percentage at 38.38% and keeping the row count stable, thus ensuring data integrity.",
+      "revision_note": null
+    },
+    {
+      "fix_id": "FIX09",
+      "verdict": "VETO",
+      "reason": "This fix caps outliers in the parch column, but it drops the mean to 0 and standard deviation to 0, leading to significant distortion as it fails to represent the original variation in the data.",
+      "revision_note": null
+    },
+    {
+      "fix_id": "FIX10",
+      "verdict": "APPROVE",
+      "reason": "This fix caps outliers in the fare column and keeps the row count the same, with minority percentages unchanged at 38.38%, hence it does not distort the data distribution.",
+      "revision_note": null
+    },
+    {
+      "fix_id": "FIX11",
+      "verdict": "VETO",
+      "reason": "This fix drops rows for only 2 missing values in the embarked column, leading to a drop in minority_pct from 38.38% to 38.25%, which is over the threshold for concern for such a minor issue.",
+      "revision_note": null
+    },
+    {
+      "fix_id": "FIX12",
+      "verdict": "VETO",
+      "reason": "This fix drops rows for only 2 missing values in the embark_town column, leading to a drop in minority_pct from 38.38% to 38.25%, which is over the threshold for concern for such a minor issue.",
+      "revision_note": null
+    }
+  ],
+  "impacts": [
+    {
+      "fix_id": "FIX01",
+      "applied_ok": true,
+      "error": null,
+      "rows_before": 891,
+      "rows_after": 203,
+      "minority_pct_before": 38.38,
+      "minority_pct_after": 33.0,
+      "imbalance_before": 1.61,
+      "imbalance_after": 2.03,
+      "col_mean_before": null,
+      "col_mean_after": null,
+      "col_std_before": null,
+      "col_std_after": null,
+      "ks_stat": null,
+      "ks_pvalue": null,
+      "categorical_shift_pp": {
+        "sex": 12.54,
+        "embarked": 15.43,
+        "class": 61.96,
+        "who": 14.41,
+        "embark_town": 15.43,
+        "alive": 28.61
+      },
+      "no_change": false
+    },
+    {
+      "fix_id": "FIX02",
+      "applied_ok": true,
+      "error": null,
+      "rows_before": 891,
+      "rows_after": 203,
+      "minority_pct_before": 38.38,
+      "minority_pct_after": 33.0,
+      "imbalance_before": 1.61,
+      "imbalance_after": 2.03,
+      "col_mean_before": null,
+      "col_mean_after": null,
+      "col_std_before": null,
+      "col_std_after": null,
+      "ks_stat": null,
+      "ks_pvalue": null,
+      "categorical_shift_pp": {
+        "sex": 12.54,
+        "embarked": 15.43,
+        "class": 61.96,
+        "who": 14.41,
+        "embark_town": 15.43,
+        "alive": 28.61
+      },
+      "no_change": false
+    },
+    {
+      "fix_id": "FIX03",
+      "applied_ok": true,
+      "error": null,
+      "rows_before": 891,
+      "rows_after": 891,
+      "minority_pct_before": 38.38,
+      "minority_pct_after": 38.38,
+      "imbalance_before": 1.61,
+      "imbalance_after": 1.61,
+      "col_mean_before": 29.699,
+      "col_mean_after": 29.362,
+      "col_std_before": 14.526,
+      "col_std_after": 13.02,
+      "ks_stat": 0.0979,
+      "ks_pvalue": 0.0009,
+      "categorical_shift_pp": {},
+      "no_change": false
+    },
+    {
+      "fix_id": "FIX04",
+      "applied_ok": true,
+      "error": null,
+      "rows_before": 891,
+      "rows_after": 714,
+      "minority_pct_before": 38.38,
+      "minority_pct_after": 40.62,
+      "imbalance_before": 1.61,
+      "imbalance_after": 1.46,
+      "col_mean_before": 29.699,
+      "col_mean_after": 29.699,
+      "col_std_before": 14.526,
+      "col_std_after": 14.526,
+      "ks_stat": 0.0,
+      "ks_pvalue": 1.0,
+      "categorical_shift_pp": {
+        "sex": 1.31,
+        "embarked": 5.37,
+        "class": 5.39,
+        "who": 2.43,
+        "deck": 1.35,
+        "embark_town": 5.37,
+        "alive": 2.23
+      },
+      "no_change": false
+    },
+    {
+      "fix_id": "FIX07",
+      "applied_ok": true,
+      "error": null,
+      "rows_before": 891,
+      "rows_after": 891,
+      "minority_pct_before": 38.38,
+      "minority_pct_after": 38.38,
+      "imbalance_before": 1.61,
+      "imbalance_after": 1.61,
+      "col_mean_before": 29.699,
+      "col_mean_after": 29.623,
+      "col_std_before": 14.526,
+      "col_std_after": 14.317,
+      "ks_stat": 0.0154,
+      "ks_pvalue": 1.0,
+      "categorical_shift_pp": {},
+      "no_change": false
+    },
+    {
+      "fix_id": "FIX08",
+      "applied_ok": true,
+      "error": null,
+      "rows_before": 891,
+      "rows_after": 891,
+      "minority_pct_before": 38.38,
+      "minority_pct_after": 38.38,
+      "imbalance_before": 1.61,
+      "imbalance_after": 1.61,
+      "col_mean_before": 0.523,
+      "col_mean_after": 0.426,
+      "col_std_before": 1.103,
+      "col_std_after": 0.708,
+      "ks_stat": 0.0516,
+      "ks_pvalue": 0.186,
+      "categorical_shift_pp": {},
+      "no_change": false
+    },
+    {
+      "fix_id": "FIX09",
+      "applied_ok": true,
+      "error": null,
+      "rows_before": 891,
+      "rows_after": 891,
+      "minority_pct_before": 38.38,
+      "minority_pct_after": 38.38,
+      "imbalance_before": 1.61,
+      "imbalance_after": 1.61,
+      "col_mean_before": 0.382,
+      "col_mean_after": 0.0,
+      "col_std_before": 0.806,
+      "col_std_after": 0.0,
+      "ks_stat": 0.2391,
+      "ks_pvalue": 0.0,
+      "categorical_shift_pp": {},
+      "no_change": false
+    },
+    {
+      "fix_id": "FIX10",
+      "applied_ok": true,
+      "error": null,
+      "rows_before": 891,
+      "rows_after": 891,
+      "minority_pct_before": 38.38,
+      "minority_pct_after": 38.38,
+      "imbalance_before": 1.61,
+      "imbalance_after": 1.61,
+      "col_mean_before": 32.204,
+      "col_mean_after": 24.047,
+      "col_std_before": 49.693,
+      "col_std_after": 20.482,
+      "ks_stat": 0.1302,
+      "ks_pvalue": 0.0,
+      "categorical_shift_pp": {},
+      "no_change": false
+    },
+    {
+      "fix_id": "FIX11",
+      "applied_ok": true,
+      "error": null,
+      "rows_before": 891,
+      "rows_after": 889,
+      "minority_pct_before": 38.38,
+      "minority_pct_after": 38.25,
+      "imbalance_before": 1.61,
+      "imbalance_after": 1.61,
+      "col_mean_before": null,
+      "col_mean_after": null,
+      "col_std_before": null,
+      "col_std_after": null,
+      "ks_stat": null,
+      "ks_pvalue": null,
+      "categorical_shift_pp": {
+        "deck": 0.76
+      },
+      "no_change": false
+    },
+    {
+      "fix_id": "FIX12",
+      "applied_ok": true,
+      "error": null,
+      "rows_before": 891,
+      "rows_after": 889,
+      "minority_pct_before": 38.38,
+      "minority_pct_after": 38.25,
+      "imbalance_before": 1.61,
+      "imbalance_after": 1.61,
+      "col_mean_before": null,
+      "col_mean_after": null,
+      "col_std_before": null,
+      "col_std_after": null,
+      "ks_stat": null,
+      "ks_pvalue": null,
+      "categorical_shift_pp": {
+        "deck": 0.76
+      },
+      "no_change": false
+    }
+  ],
+  "execution": [
+    {
+      "step": 1,
+      "fix_id": "FIX03",
+      "fix": "imputation/median on age",
+      "rows_before": 891,
+      "applied": true,
+      "rows_after": 891,
+      "snapshot": "logs/run_20260720_232414_snapshots/01_FIX03.csv"
+    },
+    {
+      "step": 2,
+      "fix_id": "FIX07",
+      "fix": "outlier_handling/cap_to_iqr on age",
+      "rows_before": 891,
+      "applied": true,
+      "rows_after": 891,
+      "snapshot": "logs/run_20260720_232414_snapshots/02_FIX07.csv"
+    },
+    {
+      "step": 3,
+      "fix_id": "FIX08",
+      "fix": "outlier_handling/cap_to_iqr on sibsp",
+      "rows_before": 891,
+      "applied": true,
+      "rows_after": 891,
+      "snapshot": "logs/run_20260720_232414_snapshots/03_FIX08.csv"
+    },
+    {
+      "step": 4,
+      "fix_id": "FIX10",
+      "fix": "outlier_handling/cap_to_iqr on fare",
+      "rows_before": 891,
+      "applied": true,
+      "rows_after": 891,
+      "snapshot": "logs/run_20260720_232414_snapshots/04_FIX10.csv"
+    }
+  ],
+  "summary": {
+    "APPROVE": 4,
+    "VETO": 6,
+    "REVISE": 0,
+    "applied": 4
+  }
+}
