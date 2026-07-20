@@ -1,7 +1,10 @@
 """Reporter: turns a run log into a human-readable report (HTML + Markdown).
 
-Pure code — every number and reason already exists in the run log; this is
-presentation only. Regenerate any time:
+Numbers and reasons come straight from the run log. Chart inclusion is
+CURATED: code computes materiality metrics for every candidate chart, an
+LLM decides which ones earn reader attention (immaterial changes get no
+chart), with a deterministic threshold fallback when no API key is set.
+Regenerate any time:
 
     python -m pipeline.reporter logs/run_<ts>.json
 """
@@ -9,6 +12,7 @@ from __future__ import annotations
 
 import html
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -122,6 +126,123 @@ def collect(log_path: Path) -> dict:
         "dists": dists,
         "cats": cats,
     }
+
+
+# ------------------------------------------------------------- curation ----
+def _chart_candidates(m: dict) -> list[dict]:
+    """Every chart the report COULD show, with the metrics that say whether
+    the change it depicts is material. The curator judges these numbers."""
+    cands = []
+    for d in m["dists"]:
+        b, a = d["before"], d["after"]
+        mean_shift = round(100 * abs(a["mean"] - b["mean"])
+                           / (abs(b["mean"]) or 1), 2)
+        std_shift = round(100 * abs(a["std"] - b["std"])
+                          / (abs(b["std"]) or 1), 2)
+        skew_delta = (None if b["skew"] is None or a["skew"] is None
+                      else round(abs(a["skew"] - b["skew"]), 2))
+        cands.append({
+            "chart_id": f"hist:{d['col']}", "kind": "histogram_pair",
+            "column": d["col"], "mean_shift_pct": mean_shift,
+            "std_shift_pct": std_shift, "skew_delta": skew_delta,
+            "skew_before": b["skew"], "skew_after": a["skew"]})
+    for c in m["cats"]:
+        cands.append({
+            "chart_id": f"encoding:{c['col']}", "kind": "encoding_bars",
+            "column": c["col"], "variants_before": len(c["before"]),
+            "variants_after": len(c["after"])})
+    if m["missing_by_col"]:
+        total_b = sum(b for _, b, _ in m["missing_by_col"])
+        total_a = sum(a for _, _, a in m["missing_by_col"])
+        cands.append({
+            "chart_id": "missingness", "kind": "dumbbell",
+            "columns_affected": len(m["missing_by_col"]),
+            "total_missing_pct_before": round(total_b, 2),
+            "total_missing_pct_after": round(total_a, 2)})
+    cb_b, cb_a = m["balance"]
+    if cb_b and cb_a:
+        shift = round(100 * max(abs(cb_b.get(k, 0) - cb_a.get(k, 0))
+                                for k in cb_b), 2)
+        rebal_fixes = [v for v in m["verdicts"]
+                       if v["fix"]["fix_type"] == "class_rebalancing"]
+        cands.append({
+            "chart_id": "class_balance", "kind": "stacked_bars",
+            "max_shift_pp": shift,
+            "rebalancing_fixes_reviewed": len(rebal_fixes),
+            "note": "an UNCHANGED balance is itself evidence when "
+                    "rebalancing fixes were vetoed"})
+    return cands
+
+
+def _heuristic_decisions(cands: list[dict]) -> dict[str, str]:
+    """No-LLM fallback: include only materially-changed charts."""
+    out = {}
+    for c in cands:
+        if c["kind"] == "histogram_pair":
+            if ((c["skew_delta"] or 0) >= 0.3 or c["mean_shift_pct"] >= 5
+                    or c["std_shift_pct"] >= 10):
+                out[c["chart_id"]] = "material distribution change"
+        elif c["kind"] == "encoding_bars":
+            if c["variants_before"] - c["variants_after"] >= 2:
+                out[c["chart_id"]] = "several variants consolidated"
+        elif c["kind"] == "dumbbell":
+            if abs(c["total_missing_pct_before"]
+                   - c["total_missing_pct_after"]) >= 1:
+                out[c["chart_id"]] = "missingness materially reduced"
+        elif c["kind"] == "stacked_bars":
+            if c["rebalancing_fixes_reviewed"] > 0 or c["max_shift_pp"] >= 1:
+                out[c["chart_id"]] = "target distribution was at stake"
+    return out
+
+
+def curate_charts(m: dict) -> dict[str, str]:
+    """Return {chart_id: caption} for charts that earn their place."""
+    cands = _chart_candidates(m)
+    if not cands:
+        return {}
+    if not os.environ.get("OPENAI_API_KEY"):
+        return _heuristic_decisions(cands)
+    try:
+        from openai import OpenAI
+        from pydantic import BaseModel
+
+        class Decision(BaseModel):
+            chart_id: str
+            include: bool
+            caption: str
+
+        class Curation(BaseModel):
+            decisions: list[Decision]
+
+        log = m["log"]
+        resp = OpenAI().chat.completions.parse(
+            model=os.environ.get("REPORTER_MODEL", "gpt-4o-mini"),
+            messages=[
+                {"role": "system", "content":
+                    "You curate charts for a data-cleaning report. Charts "
+                    "cost reader attention: include one ONLY when it shows "
+                    "a change a sentence or table cannot convey as fast — "
+                    "a real shape change, a meaningful consolidation, or a "
+                    "deliberate non-change that proves a veto mattered. "
+                    "Trivial or immaterial changes get include=false. For "
+                    "included charts write a one-line caption saying what "
+                    "the reader should notice, citing a number."},
+                {"role": "user", "content":
+                    f"Cleaning goal: {log.get('goal', '')} · intent: "
+                    f"{log.get('intent', 'general')}\nCandidate charts "
+                    f"with measured materiality:\n{json.dumps(cands)}"},
+            ],
+            response_format=Curation,
+        )
+        decided = {d.chart_id: d.caption
+                   for d in resp.choices[0].message.parsed.decisions
+                   if d.include}
+        # the curator picks among real candidates only — no inventing ids
+        return {cid: cap for cid, cap in decided.items()
+                if any(c["chart_id"] == cid for c in cands)}
+    except Exception as e:
+        print(f"  (chart curation failed, using heuristic: {e})")
+        return _heuristic_decisions(cands)
 
 
 # --------------------------------------------------------------- markdown ---
@@ -313,13 +434,15 @@ def _hist_svg(counts: list[int], edges: list[float], ymax: int,
 
 
 def _histograms(m: dict) -> str:
-    if not m["dists"]:
+    charts = m["charts"]
+    dists = [d for d in m["dists"] if f"hist:{d['col']}" in charts]
+    if not dists:
         return ""
     def statline(s):
         skew = "n/a" if s["skew"] is None else s["skew"]
         return f"mean {s['mean']} · std {s['std']} · skew {skew}"
     blocks = []
-    for d in m["dists"]:
+    for d in dists:
         skew_b, skew_a = d["before"]["skew"], d["after"]["skew"]
         skew_note = ("" if skew_b is None or skew_a is None else
                      f"skewness {skew_b} <span class='arrow'>→</span> "
@@ -337,9 +460,11 @@ def _histograms(m: dict) -> str:
                 + f"<div class='statline'>"
                   f"{statline(d['before' if label == 'Before' else 'after'])}"
                   f"</div></div>")
+        caption = html.escape(charts.get(f"hist:{d['col']}", ""))
         blocks.append(
             f"<div class='histblock'><h3><code>{html.escape(d['col'])}"
-            f"</code></h3><div class='skewline'>{skew_note}</div>"
+            f"</code></h3><div class='skewline'>{skew_note}"
+            f"{' — ' + caption if caption else ''}</div>"
             f"<div class='histpair'>{panels}</div></div>")
     return ("<div class='card'><h2>Distributions of modified columns — "
             "before → after</h2><p class='sub'>Same x-scale and y-scale "
@@ -348,10 +473,11 @@ def _histograms(m: dict) -> str:
 
 
 def _cat_consolidation(m: dict) -> str:
-    if not m["cats"]:
+    cats = [c for c in m["cats"] if f"encoding:{c['col']}" in m["charts"]]
+    if not cats:
         return ""
     blocks = []
-    for c in m["cats"]:
+    for c in cats:
         rows = ""
         for cap, items, color in (("Raw values before", c["before"],
                                    "var(--s1-light)"),
@@ -371,6 +497,25 @@ def _cat_consolidation(m: dict) -> str:
                       f"{html.escape(c['col'])}</code></h3>{rows}</div>")
     return ("<div class='card'><h2>Encoding fixes — variants consolidated"
             "</h2>" + "".join(blocks) + "</div>")
+
+
+def _missingness_card(m: dict) -> str:
+    caption = m["charts"].get("missingness")
+    if not caption:
+        return ""
+    return (f"<div class='card'><h2>Missing values by column — before → "
+            f"after</h2><p class='sub'>{html.escape(caption)}</p>"
+            + _dumbbell(m) + "</div>")
+
+
+def _balance_card(m: dict) -> str:
+    caption = m["charts"].get("class_balance")
+    if not caption:
+        return ""
+    return (f"<div class='card'><h2>Class balance "
+            f"({html.escape(m['target'])})</h2>"
+            f"<p class='sub'>{html.escape(caption)}</p>"
+            + _balance_bars(m) + "</div>")
 
 
 def _dumbbell(m: dict) -> str:
@@ -505,19 +650,13 @@ applied</div></div>
 <th>Reason (cites measured impact)</th></tr>
 {verdict_rows}</table></div></div>
 
-<div class="card"><h2>Missing values by column — before → after</h2>
-{_dumbbell(m)}</div>
+{_missingness_card(m)}
 
 {_histograms(m)}
 
 {_cat_consolidation(m)}
 
-<div class="card"><h2>Class balance ({html.escape(m['target'])}) —
-unchanged is the point</h2>
-{_balance_bars(m)}
-<p class="sub">Resampling fixes that would have shifted this distribution
-were vetoed; rebalancing was done by sample weight instead, when approved.</p>
-</div>
+{_balance_card(m)}
 
 <div class="card"><h2>Dataset shape</h2>
 <div class="tablewrap"><table>
@@ -534,7 +673,10 @@ were vetoed; rebalancing was done by sample weight instead, when approved.</p>
 <tr><th class="num">Step</th><th>Fix</th><th class="num">Rows</th></tr>
 {applied_rows}</table></div></div>
 
-<footer>Cleaned data: <code>{html.escape(str(m['cleaned_path']))}</code> ·
+<footer>Charts are curated for materiality: {len(m['charts'])} shown of
+{len(_chart_candidates(m))} candidates — immaterial changes are reported in
+tables only. · Cleaned data:
+<code>{html.escape(str(m['cleaned_path']))}</code> ·
 full audit trail: <code>logs/run_{log['run_id']}.json</code> ·
 per-step snapshots: <code>logs/run_{log['run_id']}_snapshots/</code></footer>
 </main></body></html>
@@ -544,6 +686,7 @@ per-step snapshots: <code>logs/run_{log['run_id']}_snapshots/</code></footer>
 # -------------------------------------------------------------------- api ---
 def generate(log_path: str | Path) -> tuple[Path, Path]:
     m = collect(Path(log_path))
+    m["charts"] = curate_charts(m)
     out_dir = Path("reports")
     out_dir.mkdir(exist_ok=True)
     run_id = m["log"]["run_id"]
@@ -555,6 +698,8 @@ def generate(log_path: str | Path) -> tuple[Path, Path]:
 
 
 if __name__ == "__main__":
+    from dotenv import load_dotenv
+    load_dotenv()
     if len(sys.argv) != 2:
         sys.exit("usage: python -m pipeline.reporter logs/run_<ts>.json")
     h, md = generate(sys.argv[1])
