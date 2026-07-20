@@ -98,8 +98,7 @@ def results_view() -> None:
     <div class="results-hero">
       <h1>✅ Cleaning complete</h1>
       <p>{r['dataset_name']} · {r['n_fixes']} fixes proposed —
-      <b>{r['applied']} applied, {r['vetoed']} vetoed</b>. Vetoed fixes were
-      never applied to your data; every reason cites a measured number.</p>
+      <b>{r['applied']} applied, {r['vetoed']} vetoed</b></p>
     </div>
     """, unsafe_allow_html=True)
 
@@ -141,9 +140,8 @@ def home_view() -> None:
     st.markdown("""
     <div class="hero">
       <h1>🧹 Self-Auditing Data Pipeline</h1>
-      <p>Multi-agent cleaning that is designed to say <b>no</b> — every fix
-      is measured on a copy of your data first, and harmful ones get vetoed
-      with the number that proves it.</p>
+      <p>Upload a CSV and get a cleaned dataset with a full report of every
+      change made — and every change rejected.</p>
     </div>
     """, unsafe_allow_html=True)
 
