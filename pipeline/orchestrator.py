@@ -25,12 +25,13 @@ from tools.profile import class_balance, missingness
 
 
 class Pipeline:
-    def __init__(self, dataset: str, target: str, goal: str,
-                 user_context: str = ""):
+    def __init__(self, dataset: str, target: str | None, goal: str,
+                 user_context: str = "", intent: str = "general"):
         self.dataset = Path(dataset)
         self.target = target
         self.goal = goal
         self.user_context = user_context
+        self.intent = intent
         self.run_id = time.strftime("%Y%m%d_%H%M%S")
         self.log_path = Path("logs") / f"run_{self.run_id}.json"
         self.transitions: list[dict] = []
@@ -70,6 +71,7 @@ class Pipeline:
             "dataset": str(self.dataset),
             "goal": self.goal,
             "target": self.target,
+            "intent": self.intent,
             "transitions": self.transitions,
             "findings": [f.model_dump() for f in self.report.findings]
             if self.report else [],
@@ -96,7 +98,7 @@ class Pipeline:
 
     def node_propose(self) -> str:
         self.proposer = ProposerAgent(self.report, self.goal,
-                                      self.user_context)
+                                      self.user_context, self.intent)
         self.fixes = self.proposer.run()
         print(f"[propose] {len(self.fixes)} candidate fixes")
         self._log("propose", "fixes", count=len(self.fixes))
@@ -104,7 +106,8 @@ class Pipeline:
 
     def node_review(self) -> str:
         self.skeptic = SkepticAgent(self.profiler.df, self.target,
-                                    self.goal, self.user_context)
+                                    self.goal, self.user_context,
+                                    self.intent)
         self.verdicts, self.impacts = self.skeptic.review(self.fixes)
         self._print_verdicts(self.verdicts)
         to_revise = [v for v in self.verdicts if v.verdict == "REVISE"]
@@ -176,8 +179,8 @@ class Pipeline:
         before, after = self.profiler.df, self.cleaned
         miss_b = sum(m.missing_count for m in missingness(before))
         miss_a = sum(m.missing_count for m in missingness(after))
-        cb_b = class_balance(before, self.target)
-        cb_a = class_balance(after, self.target)
+        cb_b = class_balance(before, self.target) if self.target else None
+        cb_a = class_balance(after, self.target) if self.target else None
         print(f"\n[done] cleaned dataset -> {out_path}")
         print(f"  rows:            {len(before)} -> {len(after)}")
         print(f"  cols:            {before.shape[1]} -> {after.shape[1]}")

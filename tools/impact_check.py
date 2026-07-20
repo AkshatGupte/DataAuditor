@@ -30,7 +30,7 @@ def _numeric(s: pd.Series) -> pd.Series:
 
 
 def impact_check(df: pd.DataFrame, fix: CandidateFix,
-                 target: str) -> ImpactReport:
+                 target: str | None) -> ImpactReport:
     try:
         after = apply_fix(df, fix)
     except Exception as e:
@@ -42,8 +42,9 @@ def impact_check(df: pd.DataFrame, fix: CandidateFix,
                      rows_before=len(df), rows_after=len(after),
                      no_change=after.equals(df))
 
-    r.minority_pct_before, r.imbalance_before = _class_stats(df, target)
-    r.minority_pct_after, r.imbalance_after = _class_stats(after, target)
+    if target is not None:
+        r.minority_pct_before, r.imbalance_before = _class_stats(df, target)
+        r.minority_pct_after, r.imbalance_after = _class_stats(after, target)
 
     # distribution shift of the fixed column itself (numeric fixes only)
     before_vals = _numeric(df[fix.target_column])

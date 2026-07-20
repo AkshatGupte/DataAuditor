@@ -50,7 +50,7 @@ def collect(log_path: Path) -> dict:
         "log": log,
         "stale_warning": stale,
         "cleaned_path": cleaned_path,
-        "target": target,
+        "target": target or "(none)",
         "rows": (len(before), len(after)),
         "cols": (before.shape[1], after.shape[1]),
         "missing_cells": (int(sum(m.missing_count for m in missingness(before))),
@@ -58,8 +58,8 @@ def collect(log_path: Path) -> dict:
         "missing_by_col": [(c, miss_b.get(c, 0.0), miss_a.get(c, 0.0))
                            for c in miss_cols],
         "balance": (
-            (cb := class_balance(before, target)) and cb.proportions,
-            (ca := class_balance(after, target)) and ca.proportions),
+            (cb := target and class_balance(before, target)) and cb.proportions,
+            (ca := target and class_balance(after, target)) and ca.proportions),
         "verdicts": verdicts,
         "applied": [r for r in log["execution"] if r.get("applied")],
     }

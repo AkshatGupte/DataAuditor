@@ -34,13 +34,13 @@ class FindingsOutput(BaseModel):
 
 
 class ProfilerAgent:
-    def __init__(self, csv_path: str | Path, target: str,
+    def __init__(self, csv_path: str | Path, target: str | None,
                  user_context: str = ""):
         self.csv_path = Path(csv_path)
         self.target = target
         self.user_context = user_context
         self.df = pd.read_csv(self.csv_path)
-        if target not in self.df.columns:
+        if target is not None and target not in self.df.columns:
             raise SystemExit(
                 f"target column {target!r} not in dataset. "
                 f"Available columns: {list(self.df.columns)}")
@@ -52,7 +52,8 @@ class ProfilerAgent:
             "outliers": P.outliers_iqr(self.df),
             "dtype_issues": P.dtype_issues(self.df),
             "encoding_issues": P.encoding_issues(self.df),
-            "class_balance": P.class_balance(self.df, self.target),
+            "class_balance": (P.class_balance(self.df, self.target)
+                              if self.target else None),
             "correlations": P.correlations(self.df),
         }
 

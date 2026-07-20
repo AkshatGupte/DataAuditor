@@ -64,3 +64,11 @@
 - Remaining known limitations (documented, not blocking): fix vocabulary is a fixed menu (no drop-column fix, so deck-style columns can only be imputed or left); single-pass profiling (issues created by fixes get no second look); gpt-4o-mini verdict quality varies run to run — architecture contains it (numeric citations + code guards), stronger SKEPTIC_MODEL is a one-env-var upgrade. Streamlit UI skipped (optional in spec; HTML report covers the demo).
 
 **All 6 phases complete.**
+
+## Post-spec: intents, optional target, web UI — DONE 2026-07-21
+- Repo hygiene: logs/, reports/, cleaned CSVs and uploads/ now gitignored; one showcase run committed under `examples/` (Titanic log + churn/Titanic reports + screenshot); MIT LICENSE added (copyright name "kanavromi" — user may want their real name).
+- `--target` now optional across the whole stack (schema, profiler, impact_check, orchestrator, reporter) — datasets without a label column run first-class, class-balance logic switches off cleanly.
+- `--intent {training, visualization, analysis, general}` presets in `tools/intents.py`: each injects an explicit policy block into Proposer + Skeptic prompts AND restricts the allowed fix menu in the Proposer's code validator (visualization/analysis cannot rebalance, period).
+- Live validation (logs/run_20260721_002717.json): Titanic, no target, visualization intent — 11 proposed, 4 applied (all flag_column), 7 vetoed; 891 rows kept, values untouched, 869 missing cells left honestly visible; imputation vetoed citing KS p=0.0 "not acceptable for charting honest demographics". Intent visibly changed agent behavior.
+- `app.py` Streamlit UI: CSV upload with preview, dataset description box, intent picker, target dropdown (populated from the uploaded file, "(no target)" first-class), animated gradient hero/buttons/tiles, live status while agents run, KPI metrics, embedded report preview, and download buttons for HTML report / Markdown report / cleaned CSV. Smoke-tested headless (server boots, health ok, script compiles); full click-through pending a human.
+- Tests still green (18).

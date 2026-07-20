@@ -60,12 +60,14 @@ class VerdictsOutput(BaseModel):
 
 
 class SkepticAgent:
-    def __init__(self, df: pd.DataFrame, target: str, goal: str = "",
-                 user_context: str = ""):
+    def __init__(self, df: pd.DataFrame, target: str | None, goal: str = "",
+                 user_context: str = "", intent: str = "general"):
+        from tools.intents import INTENTS
         self.df = df
         self.target = target
         self.goal = goal
         self.user_context = user_context
+        self.intent = INTENTS[intent]
 
     def measure(self, fixes: list[CandidateFix]) -> list[ImpactReport]:
         return [impact_check(self.df, f, self.target) for f in fixes]
@@ -88,7 +90,7 @@ class SkepticAgent:
                     final_round=FINAL_ROUND if final_round else "")},
                 {"role": "user", "content":
                     f"Goal: {self.goal or 'general cleaning'} "
-                    f"(target={self.target!r}). "
+                    f"(target={self.target!r}).\n{self.intent['policy']}\n"
                     + (f"User-provided context about this dataset: "
                        f"{self.user_context}\n" if self.user_context else "")
                     + "Candidate fixes with measured impacts:\n"

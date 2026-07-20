@@ -12,6 +12,8 @@ each with a measured, numeric reason.
 "oversample vetoed: minority class share would shift 10.5% → 50%"
 ```
 
+![Example report](examples/report_screenshot.png)
+
 ## Agent architecture
 
 ```
@@ -96,6 +98,15 @@ timestamped run log — a complete account of what was done *and refused*.
   byte-identical, and the 77%-missing `deck` column left alone.
 - **`--context` flag** — free-text description of your dataset (column
   meanings, known quirks) injected into every agent prompt.
+- **`--intent` presets** — say what the cleaned data is *for* (`training`,
+  `visualization`, `analysis`, `general`); each intent injects an explicit
+  policy into the agents AND restricts the allowed fix menu in code — a
+  visualization run can never rebalance classes, and prefers flagging
+  outliers over altering values.
+- **Optional target** — datasets without a label column (dashboards, EDA)
+  run first-class; class-balance logic simply switches off.
+- **Web UI** — `streamlit run app.py`: upload a CSV, describe it, pick your
+  intent, watch the agents work, download the report and cleaned data.
 - **Degenerate-input guards** — continuous or single-class targets, empty
   columns, tiny samples, and wrong `--target` names all fail gracefully
   (the last one before any API spend).
@@ -116,15 +127,29 @@ echo "OPENAI_API_KEY=sk-your-key" > .env
 
 ## Run
 
+### Web UI
+
+```bash
+.venv/bin/streamlit run app.py
+```
+
+Upload a CSV, describe it in plain language, choose what you want
+(training-ready / visualization-ready / analysis-ready), optionally pick a
+target column — then download the report (HTML or Markdown) and the cleaned
+CSV when the agents finish.
+
+### CLI
+
 ```bash
 # bundled sample dataset (synthetic customer churn, deliberately messy)
-.venv/bin/python main.py --dataset data/sample.csv --goal "prep for churn model"
+.venv/bin/python main.py --dataset data/sample.csv \
+    --target churn --intent training --goal "prep for churn model"
 
-# your own dataset
+# a visualization dataset with no target column
 .venv/bin/python main.py --dataset path/to/your.csv \
-    --target your_target_column \
-    --goal "what the cleaned data is for" \
-    --context "optional: what the columns mean, known quirks"
+    --intent visualization \
+    --goal "clean for a demographics dashboard" \
+    --context "what the columns mean, known quirks"
 ```
 
 ## Output of one run
@@ -154,11 +179,14 @@ default `gpt-4o-mini` per agent — e.g. a stronger model for just the Skeptic.
 
 ```
 main.py                  CLI entry
+app.py                   Streamlit web UI (upload, describe, intent, download)
 pipeline/orchestrator.py the state-machine graph
 pipeline/reporter.py     HTML/Markdown report generation
 agents/                  profiler, proposer, skeptic (LLM), executor (pure code)
-tools/                   profile stats, fix application, impact measurement, schemas
+tools/                   profile stats, fix application, impact measurement,
+                         intent presets, schemas
 data/                    sample datasets (+ make_sample_data.py to regenerate)
+examples/                a committed showcase run: log + reports + screenshot
 tests/                   unit tests for the deterministic layer
 PROGRESS.md              phase-by-phase build log with evidence
 ```

@@ -67,10 +67,12 @@ class ProposalsOutput(BaseModel):
 
 class ProposerAgent:
     def __init__(self, report: ProfileReport, goal: str = "",
-                 user_context: str = ""):
+                 user_context: str = "", intent: str = "general"):
+        from tools.intents import INTENTS
         self.report = report
         self.goal = goal
         self.user_context = user_context
+        self.intent = INTENTS[intent]
         self.findings = {f.finding_id: f for f in report.findings}
         self.encoding_variants = {
             e.column: {v for group in e.variant_groups.values() for v in group}
@@ -81,6 +83,9 @@ class ProposerAgent:
         finding = self.findings.get(fix.responds_to)
         if finding is None:
             return f"{fix.fix_id}: responds_to {fix.responds_to!r} is not a finding_id in the report"
+        if fix.fix_type not in self.intent["allowed_fix_types"]:
+            return (f"{fix.fix_id}: fix_type {fix.fix_type!r} is not allowed "
+                    f"for this intent ({self.intent['label']})")
         if fix.fix_type not in FIX_TYPE_RESPONDS_TO:
             return f"{fix.fix_id}: unknown fix_type {fix.fix_type!r}"
         if fix.method not in ALLOWED_METHODS[fix.fix_type]:
@@ -135,10 +140,10 @@ class ProposerAgent:
         messages = [
             {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user", "content":
-                f"Cleaning goal: {self.goal or 'general cleaning'}\n{context}"
-                "Propose fixes appropriate for THIS goal — e.g. don't "
-                "propose class rebalancing when the goal isn't a "
-                "classification model.\n"
+                f"Cleaning goal: {self.goal or 'general cleaning'}\n"
+                f"{self.intent['policy']}\n"
+                f"Allowed fix types for this intent: "
+                f"{sorted(self.intent['allowed_fix_types'])}\n{context}"
                 "Profile report:\n" + self.report.model_dump_json()},
         ]
         resp = client.chat.completions.parse(

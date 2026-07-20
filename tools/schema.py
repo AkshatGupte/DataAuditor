@@ -129,7 +129,7 @@ class ProfileReport(BaseModel):
     dataset: str
     n_rows: int
     n_cols: int
-    target: str
+    target: Optional[str] = None  # None: no target column (e.g. viz dataset)
     missingness: list[ColumnMissingness]
     outliers: list[OutlierStat]
     dtype_issues: list[DtypeIssue]
