@@ -1,0 +1,6 @@
+pandas==3.0.3
+numpy==2.5.1
+scipy==1.18.0
+openai==2.46.0
+pydantic==2.13.4
+python-dotenv==1.2.2

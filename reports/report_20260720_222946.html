@@ -1,0 +1,147 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cleaning report — sample.csv</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f7; --surface: #fcfcfb; --ink: #0b0b0b; --ink-2: #52514e;
+  --muted: #898781; --grid: #e1e0d9; --baseline: #c3c2b7;
+  --border: rgba(11,11,11,0.10);
+  --s1: #2a78d6; --s1-light: #9ec5f4; --s2: #008300;
+  --good: #0ca30c; --warning: #fab219; --critical: #d03b3b;
+  --good-text: #006300;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface: #1a1a19; --ink: #ffffff; --ink-2: #c3c2b7;
+    --muted: #898781; --grid: #2c2c2a; --baseline: #383835;
+    --border: rgba(255,255,255,0.10);
+    --s1: #3987e5; --s1-light: #184f95; --s2: #008300;
+    --good-text: #0ca30c;
+  }
+}
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--page); color: var(--ink); padding: 32px 16px;
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 920px; margin: 0 auto; display: grid; gap: 20px; }
+.card { background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 20px 24px; }
+h1 { font-size: 22px; } h2 { font-size: 16px; margin-bottom: 12px; }
+.sub { color: var(--ink-2); margin-top: 4px; font-size: 13px; }
+.lede { margin-top: 12px; }
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.tile { background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 14px 16px; }
+.tile .label { font-size: 12px; color: var(--ink-2); }
+.tile .value { font-size: 34px; font-weight: 600; line-height: 1.2; }
+.tile .note { font-size: 12px; color: var(--muted); }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+th { text-align: left; color: var(--ink-2); font-weight: 600;
+  border-bottom: 1px solid var(--baseline); padding: 6px 10px 6px 0; }
+td { border-bottom: 1px solid var(--grid); padding: 7px 10px 7px 0;
+  vertical-align: top; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.tablewrap { overflow-x: auto; }
+code { font-size: 12.5px; background: var(--page); padding: 1px 5px;
+  border-radius: 4px; }
+.chip { display: inline-block; font-size: 12px; font-weight: 600;
+  padding: 1px 8px; border-radius: 99px; white-space: nowrap; }
+.chip-good { color: var(--good-text); border: 1px solid var(--good); }
+.chip-critical { color: var(--critical); border: 1px solid var(--critical); }
+.chip-warning { color: var(--ink-2); border: 1px solid var(--warning); }
+.legend { display: flex; gap: 16px; font-size: 12.5px; color: var(--ink-2);
+  margin: 4px 0 14px; }
+.key { display: inline-block; width: 10px; height: 10px; border-radius: 99px;
+  margin-right: 5px; }
+.drow { display: grid; grid-template-columns: 150px 1fr 110px;
+  align-items: center; gap: 12px; margin: 10px 0; }
+.dlabel { font-size: 13px; color: var(--ink-2); text-align: right;
+  overflow-wrap: anywhere; }
+.dvals { font-size: 13px; font-variant-numeric: tabular-nums; }
+.track { position: relative; height: 18px; border-bottom: 1px solid var(--grid); }
+.connector { position: absolute; top: 8px; height: 2px; background: var(--s1-light);
+  border-radius: 1px; }
+.dot { position: absolute; top: 4px; width: 10px; height: 10px;
+  border-radius: 99px; box-shadow: 0 0 0 2px var(--surface); }
+.dot.b { background: var(--s1-light); }
+.dot.a { background: var(--s1); }
+.axis { display: grid; grid-template-columns: 150px 1fr 110px; gap: 12px;
+  font-size: 11.5px; color: var(--muted); }
+.axis .ticks { display: flex; justify-content: space-between; }
+.cbrow { display: grid; grid-template-columns: 60px 1fr; gap: 12px;
+  align-items: center; margin: 8px 0; font-size: 13px; color: var(--ink-2); }
+.cbar { display: flex; height: 22px; border-radius: 4px; overflow: hidden;
+  gap: 2px; background: var(--surface); }
+.seg { height: 100%; }
+.seg span { font-size: 12px; line-height: 22px; padding-left: 8px;
+  color: #ffffff; }
+.seg.c1 { background: var(--s1); }
+.seg.c2 { background: var(--s2); }
+.arrow { color: var(--muted); }
+footer { color: var(--muted); font-size: 12.5px; }
+</style></head><body><main>
+
+<div class="card"><h1>Self-auditing cleaning report</h1>
+<p class="sub">sample.csv · goal:
+prep for churn model · target <code>churn</code>
+· run 20260720_222946</p>
+<p class="lede"><strong>15 fixes proposed — 5 applied,
+8 vetoed.</strong> Every verdict below cites a number measured by
+applying the fix to a copy of the data first. Vetoed fixes were never
+applied: this pipeline is designed to say no.</p></div>
+
+<div class="kpis">
+<div class="tile"><div class="label">Fixes proposed</div>
+<div class="value">15</div><div class="note">by Proposer agent</div></div>
+<div class="tile"><div class="label">Applied</div>
+<div class="value">5</div><div class="note">approved by
+Skeptic</div></div>
+<div class="tile"><div class="label">Vetoed</div>
+<div class="value">8</div><div class="note">blocked, with measured
+reason</div></div>
+<div class="tile"><div class="label">Unresolved</div>
+<div class="value">2</div><div class="note">revise requested, not
+applied</div></div>
+</div>
+
+<div class="card"><h2>Key findings (what the profiler measured)</h2>
+<div class="tablewrap"><table>
+<tr><th>ID</th><th>Severity</th><th>Columns</th><th>Finding</th></tr>
+<tr><td>F2</td><td>HIGH</td><td>age, tenure_months, monthly_charges</td><td>Significant outliers detected in age (e.g., 220, 250), tenure_months (e.g., 500, 999), and monthly_charges (e.g., 144.47), which may distort model training.</td></tr><tr><td>F5</td><td>HIGH</td><td>churn</td><td>Severe class imbalance in the target variable &#x27;churn&#x27; with 895% of instances in class &#x27;0&#x27; and only 10.5% in class &#x27;1&#x27;, affecting the model&#x27;s ability to learn.</td></tr><tr><td>F1</td><td>MEDIUM</td><td>monthly_charges, age, total_charges</td><td>Missing values present in monthly_charges (72), age (48), and total_charges (15) which could lead to biased analysis.</td></tr><tr><td>F3</td><td>MEDIUM</td><td>total_charges</td><td>Total charges is stored as text rather than numeric, which can cause issues during calculations and analyses.</td></tr><tr><td>F4</td><td>MEDIUM</td><td>gender, has_partner</td><td>Inconsistent encodings found in gender (e.g., &#x27;F&#x27;, &#x27;Female&#x27;, &#x27;female&#x27;) and has_partner (e.g., &#x27;Yes&#x27;, &#x27;yes&#x27;, &#x27;Y&#x27;) columns which can complicate data processing.</td></tr></table></div></div>
+
+<div class="card"><h2>Every fix and its verdict</h2>
+<div class="tablewrap"><table>
+<tr><th>Fix</th><th>Action</th><th>Verdict</th>
+<th>Reason (cites measured impact)</th></tr>
+<tr><td>FIX01</td><td>imputation/drop_rows on <code>monthly_charges</code></td><td><span class='chip chip-critical'>✗ Vetoed</span></td><td>Dropping 72 rows leads to a change in the minority percentage from 10.5% to 10.61%, which is not a significant shift. However, the impact of data loss is too high (drop from 600 to 528 rows) and does not address the missing values appropriately.</td></tr><tr><td>FIX02</td><td>imputation/mean on <code>monthly_charges</code></td><td><span class='chip chip-good'>✓ Approved</span></td><td>Mean imputation maintains the overall row count at 600 and does not change the minority percentage (stays at 10.5%). The KS test indicates no significant change (ks_pvalue = 0.2361).</td></tr><tr><td>FIX03</td><td>imputation/median on <code>monthly_charges</code></td><td><span class='chip chip-critical'>✗ Vetoed</span></td><td>Median imputation shows no change in minority percentage (10.5%) but results in a slight shift in column mean (from 64.489 to 64.577), alongside a KS value that indicates some level of distribution change (ks_pvalue = 0.2512).</td></tr><tr><td>FIX04</td><td>imputation/drop_rows on <code>age</code></td><td><span class='chip chip-critical'>✗ Vetoed</span></td><td>Dropping 48 rows results in a minor percentage increase of minority representation from 10.5% to 10.69%, which is not significant but the data loss (from 600 to 552 rows) makes this fix risky and ineffective overall.</td></tr><tr><td>FIX05</td><td>imputation/mean on <code>age</code></td><td><span class='chip chip-good'>✓ Approved</span></td><td>Mean imputation keeps row count stable at 600 and maintains minority ratio at 10.5% with no significant distribution changes (ks_pvalue = 0.6651).</td></tr><tr><td>FIX06</td><td>imputation/median on <code>age</code></td><td><span class='chip chip-critical'>✗ Vetoed</span></td><td>Median imputation maintains row count at 600 and minority percentage at 10.5%, but the mean changes slightly (from 49.639 to 49.388), indicating potential shift in data despite no categorical shift detected.</td></tr><tr><td>FIX07</td><td>imputation/drop_rows on <code>total_charges</code></td><td><span class='chip chip-good'>✓ Approved</span></td><td>Dropping 15 rows keeps minority representation stable at 10.5%, indicating the small loss is manageable given the total number of rows (600). The KS test shows no significant shift in data quality (ks_pvalue = 1.0).</td></tr><tr><td>FIX08</td><td>imputation/mean on <code>total_charges</code></td><td><span class='chip chip-critical'>✗ Vetoed</span></td><td>This fix failed to apply due to an error, indicating it is not usable for our pipeline.</td></tr><tr><td>FIX09</td><td>imputation/median on <code>total_charges</code></td><td><span class='chip chip-critical'>✗ Vetoed</span></td><td>This fix failed to apply due to an error, which includes incorrect data type handling, and cannot be approved.</td></tr><tr><td>FIX10</td><td>outlier_handling/remove_rows on <code>age</code></td><td><span class='chip chip-warning'>↻ Revise (unresolved)</span></td><td>Removing 6 rows reduces the count from 600 to 594, and while it improves the data distribution somewhat, a safer approach would be to cap outliers instead of outright removal which can harm minority representation.</td></tr><tr><td>FIX11</td><td>outlier_handling/remove_rows on <code>tenure_months</code></td><td><span class='chip chip-warning'>↻ Revise (unresolved)</span></td><td>Removing 6 rows reduces the dataset from 600 to 594. Although this handles outliers, a better approach would be to cap outliers while maintaining as much data as possible.</td></tr><tr><td>FIX12</td><td>outlier_handling/remove_rows on <code>monthly_charges</code></td><td><span class='chip chip-good'>✓ Approved</span></td><td>Removing 1 outlier reduces rows minimally from 600 to 599 while maintaining overall minority percentage and indicating no significant shift in overall data distribution (ks_pvalue = 1.0).</td></tr><tr><td>FIX13</td><td>class_rebalancing/oversample on <code>churn</code></td><td><span class='chip chip-critical'>✗ Vetoed</span></td><td>Oversampling raises the minority percentage from 10.5% to 50.0%, which creates an extreme shift in minority representation that distorts the dataset composition significantly (contract_type shift of 4.69%).</td></tr><tr><td>FIX10-R1</td><td>outlier_handling/cap_to_iqr on <code>age</code></td><td><span class='chip chip-good'>✓ Approved</span></td><td>Capping outliers in the &#x27;age&#x27; column resulted in no change to the minority percentage (10.5%) or the number of rows (600), with a ks_pvalue of 1.0 indicating no significant distributional shift, making it a safe fix.</td></tr><tr><td>FIX11-R1</td><td>outlier_handling/cap_to_iqr on <code>tenure_months</code></td><td><span class='chip chip-critical'>✗ Vetoed</span></td><td>Although &#x27;tenure_months&#x27; outlier capping does not change the minority percentage (10.5%) or the row count (600), the adjustment resulted in a significant mean change from 42.255 to 36.697, indicating an unsafe alteration in the data distribution when compared to FIX10-R1.</td></tr></table></div></div>
+
+<div class="card"><h2>Missing values by column — before → after</h2>
+<div class='legend'><span><span class='key' style='background:var(--s1-light)'></span>Before</span><span><span class='key' style='background:var(--s1)'></span>After</span></div><div class='drow'><span class='dlabel'>monthly_charges</span><div class='track'><div class='connector' style='left:0.0%;width:94.0%'></div><span class='dot b' style='left:94.0%' title='monthly_charges before: 12.0% missing'></span><span class='dot a' style='left:0.0%' title='monthly_charges after: 0.0% missing'></span></div><span class='dvals'>12.0% <span class='arrow'>→</span> 0.0%</span></div><div class='drow'><span class='dlabel'>age</span><div class='track'><div class='connector' style='left:0.0%;width:62.7%'></div><span class='dot b' style='left:62.7%' title='age before: 8.0% missing'></span><span class='dot a' style='left:0.0%' title='age after: 0.0% missing'></span></div><span class='dvals'>8.0% <span class='arrow'>→</span> 0.0%</span></div><div class='drow'><span class='dlabel'>total_charges</span><div class='track'><div class='connector' style='left:19.6%;width:0.2%'></div><span class='dot b' style='left:19.6%' title='total_charges before: 2.5% missing'></span><span class='dot a' style='left:19.8%' title='total_charges after: 2.53% missing'></span></div><span class='dvals'>2.5% <span class='arrow'>→</span> 2.53%</span></div><div class='axis'><span></span><div class='ticks'><span>0%</span><span>12% missing</span></div><span></span></div></div>
+
+<div class="card"><h2>Class balance (churn) —
+unchanged is the point</h2>
+<div class='legend'><span><span class='key' style='background:var(--s1)'></span>churn = 0</span><span><span class='key' style='background:var(--s2)'></span>churn = 1</span></div><div class='cbrow'><span>Before</span><div class='cbar'><div class='seg c1' style='width:89.5%' title='Before: churn=0 89.5%'><span>89.5%</span></div><div class='seg c2' style='width:10.5%' title='Before: churn=1 10.5%'></div></div></div><div class='cbrow'><span>After</span><div class='cbar'><div class='seg c1' style='width:89.4%' title='After: churn=0 89.4%'><span>89.4%</span></div><div class='seg c2' style='width:10.6%' title='After: churn=1 10.6%'></div></div></div>
+<p class="sub">Resampling fixes that would have shifted this distribution
+were vetoed; rebalancing was done by sample weight instead, when approved.</p>
+</div>
+
+<div class="card"><h2>Dataset shape</h2>
+<div class="tablewrap"><table>
+<tr><th>Metric</th><th class="num">Before</th><th class="num">After</th></tr>
+<tr><td>Rows</td><td class="num">600</td><td class="num">594</td></tr>
+<tr><td>Columns</td><td class="num">9</td>
+<td class="num">9</td></tr>
+<tr><td>Missing cells</td><td class="num">135</td>
+<td class="num">15</td></tr>
+</table></div></div>
+
+<div class="card"><h2>Applied fixes, in order</h2>
+<div class="tablewrap"><table>
+<tr><th class="num">Step</th><th>Fix</th><th class="num">Rows</th></tr>
+<tr><td class='num'>1</td><td>imputation/mean on monthly_charges</td><td class='num'>600 → 600</td></tr><tr><td class='num'>2</td><td>imputation/mean on age</td><td class='num'>600 → 600</td></tr><tr><td class='num'>3</td><td>imputation/drop_rows on total_charges</td><td class='num'>600 → 600</td></tr><tr><td class='num'>4</td><td>outlier_handling/remove_rows on monthly_charges</td><td class='num'>600 → 594</td></tr><tr><td class='num'>5</td><td>outlier_handling/cap_to_iqr on age</td><td class='num'>594 → 594</td></tr></table></div></div>
+
+<footer>Cleaned data: <code>data/sample_cleaned.csv</code> ·
+full audit trail: <code>logs/run_20260720_222946.json</code> ·
+per-step snapshots: <code>logs/run_20260720_222946_snapshots/</code></footer>
+</main></body></html>

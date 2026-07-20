@@ -1,0 +1,147 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cleaning report — titanic.csv</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f7; --surface: #fcfcfb; --ink: #0b0b0b; --ink-2: #52514e;
+  --muted: #898781; --grid: #e1e0d9; --baseline: #c3c2b7;
+  --border: rgba(11,11,11,0.10);
+  --s1: #2a78d6; --s1-light: #9ec5f4; --s2: #008300;
+  --good: #0ca30c; --warning: #fab219; --critical: #d03b3b;
+  --good-text: #006300;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface: #1a1a19; --ink: #ffffff; --ink-2: #c3c2b7;
+    --muted: #898781; --grid: #2c2c2a; --baseline: #383835;
+    --border: rgba(255,255,255,0.10);
+    --s1: #3987e5; --s1-light: #184f95; --s2: #008300;
+    --good-text: #0ca30c;
+  }
+}
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--page); color: var(--ink); padding: 32px 16px;
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 920px; margin: 0 auto; display: grid; gap: 20px; }
+.card { background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 20px 24px; }
+h1 { font-size: 22px; } h2 { font-size: 16px; margin-bottom: 12px; }
+.sub { color: var(--ink-2); margin-top: 4px; font-size: 13px; }
+.lede { margin-top: 12px; }
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.tile { background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 14px 16px; }
+.tile .label { font-size: 12px; color: var(--ink-2); }
+.tile .value { font-size: 34px; font-weight: 600; line-height: 1.2; }
+.tile .note { font-size: 12px; color: var(--muted); }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+th { text-align: left; color: var(--ink-2); font-weight: 600;
+  border-bottom: 1px solid var(--baseline); padding: 6px 10px 6px 0; }
+td { border-bottom: 1px solid var(--grid); padding: 7px 10px 7px 0;
+  vertical-align: top; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.tablewrap { overflow-x: auto; }
+code { font-size: 12.5px; background: var(--page); padding: 1px 5px;
+  border-radius: 4px; }
+.chip { display: inline-block; font-size: 12px; font-weight: 600;
+  padding: 1px 8px; border-radius: 99px; white-space: nowrap; }
+.chip-good { color: var(--good-text); border: 1px solid var(--good); }
+.chip-critical { color: var(--critical); border: 1px solid var(--critical); }
+.chip-warning { color: var(--ink-2); border: 1px solid var(--warning); }
+.legend { display: flex; gap: 16px; font-size: 12.5px; color: var(--ink-2);
+  margin: 4px 0 14px; }
+.key { display: inline-block; width: 10px; height: 10px; border-radius: 99px;
+  margin-right: 5px; }
+.drow { display: grid; grid-template-columns: 150px 1fr 110px;
+  align-items: center; gap: 12px; margin: 10px 0; }
+.dlabel { font-size: 13px; color: var(--ink-2); text-align: right;
+  overflow-wrap: anywhere; }
+.dvals { font-size: 13px; font-variant-numeric: tabular-nums; }
+.track { position: relative; height: 18px; border-bottom: 1px solid var(--grid); }
+.connector { position: absolute; top: 8px; height: 2px; background: var(--s1-light);
+  border-radius: 1px; }
+.dot { position: absolute; top: 4px; width: 10px; height: 10px;
+  border-radius: 99px; box-shadow: 0 0 0 2px var(--surface); }
+.dot.b { background: var(--s1-light); }
+.dot.a { background: var(--s1); }
+.axis { display: grid; grid-template-columns: 150px 1fr 110px; gap: 12px;
+  font-size: 11.5px; color: var(--muted); }
+.axis .ticks { display: flex; justify-content: space-between; }
+.cbrow { display: grid; grid-template-columns: 60px 1fr; gap: 12px;
+  align-items: center; margin: 8px 0; font-size: 13px; color: var(--ink-2); }
+.cbar { display: flex; height: 22px; border-radius: 4px; overflow: hidden;
+  gap: 2px; background: var(--surface); }
+.seg { height: 100%; }
+.seg span { font-size: 12px; line-height: 22px; padding-left: 8px;
+  color: #ffffff; }
+.seg.c1 { background: var(--s1); }
+.seg.c2 { background: var(--s2); }
+.arrow { color: var(--muted); }
+footer { color: var(--muted); font-size: 12.5px; }
+</style></head><body><main>
+
+<div class="card"><h1>Self-auditing cleaning report</h1>
+<p class="sub">titanic.csv · goal:
+prep for a survival prediction model · target <code>survived</code>
+· run 20260720_232122</p>
+<p class="lede"><strong>13 fixes proposed — 5 applied,
+7 vetoed.</strong> Every verdict below cites a number measured by
+applying the fix to a copy of the data first. Vetoed fixes were never
+applied: this pipeline is designed to say no.</p></div>
+
+<div class="kpis">
+<div class="tile"><div class="label">Fixes proposed</div>
+<div class="value">13</div><div class="note">by Proposer agent</div></div>
+<div class="tile"><div class="label">Applied</div>
+<div class="value">5</div><div class="note">approved by
+Skeptic</div></div>
+<div class="tile"><div class="label">Vetoed</div>
+<div class="value">7</div><div class="note">blocked, with measured
+reason</div></div>
+<div class="tile"><div class="label">Unresolved</div>
+<div class="value">1</div><div class="note">revise requested, not
+applied</div></div>
+</div>
+
+<div class="card"><h2>Key findings (what the profiler measured)</h2>
+<div class="tablewrap"><table>
+<tr><th>ID</th><th>Severity</th><th>Columns</th><th>Finding</th></tr>
+<tr><td>F1</td><td>HIGH</td><td>deck</td><td>Deck column has 688 missing entries (77.22%), which is significant and could bias results.</td></tr><tr><td>F2</td><td>MEDIUM</td><td>age</td><td>Age column has 177 missing entries (19.87%), which should be addressed to avoid model distortion.</td></tr><tr><td>F3</td><td>LOW</td><td>embarked, embark_town</td><td>Embarked and embark_town columns have 2 missing entries each (0.22%), which is minimal.</td></tr><tr><td>F4</td><td>MEDIUM</td><td>age</td><td>Age column has 11 outliers (1.23%) with unrealistic values like 66.0 and 71.0.</td></tr><tr><td>F5</td><td>LOW</td><td>sibsp</td><td>SibSp column has 46 outliers (5.16%) with counts of relatives that may be unrealistic.</td></tr><tr><td>F6</td><td>MEDIUM</td><td>parch</td><td>Parch column has 213 outliers (23.91%), primarily with entries of 0, indicating possible data issues.</td></tr><tr><td>F7</td><td>MEDIUM</td><td>fare</td><td>Fare column contains 116 outliers (13.02%) with unusually high values like 263.0.</td></tr><tr><td>F8</td><td>MEDIUM</td><td>survived</td><td>Target class survived is imbalanced with a ratio of 1.61 (549 not survived to 342 survived).</td></tr><tr><td>F9</td><td>MEDIUM</td><td>pclass, fare</td><td>Pclass and fare are negatively correlated (r = -0.549), indicating possible redundancy.</td></tr><tr><td>F10</td><td>LOW</td><td>sibsp, parch</td><td>SibSp and parch have a positive correlation (r = 0.415), suggesting they may capture similar information.</td></tr><tr><td>F11</td><td>LOW</td><td>alive</td><td>Alive column is a text duplicate of the target survived, indicating unnecessary duplication.</td></tr><tr><td>F12</td><td>LOW</td><td>class</td><td>Class column duplicates pclass, suggesting redundancy in feature representation.</td></tr></table></div></div>
+
+<div class="card"><h2>Every fix and its verdict</h2>
+<div class="tablewrap"><table>
+<tr><th>Fix</th><th>Action</th><th>Verdict</th>
+<th>Reason (cites measured impact)</th></tr>
+<tr><td>FIX01</td><td>imputation/drop_rows on <code>deck</code></td><td><span class='chip chip-critical'>✗ Vetoed</span></td><td>The method drop_rows for fixing &#x27;deck&#x27; leads to a significant decrease in minority class share from 38.38% to 33.0%, which is a drop of 5.38 percentage points. This indicates a concerning distortion of the data.</td></tr><tr><td>FIX02</td><td>imputation/mode on <code>deck</code></td><td><span class='chip chip-good'>✓ Approved</span></td><td>The fix using mode for &#x27;deck&#x27; maintains the minority class share at 38.38%. The other impact metrics are unchanged, which indicates a safe and effective handling of missing values without data distortion.</td></tr><tr><td>FIX03</td><td>imputation/median on <code>age</code></td><td><span class='chip chip-warning'>↻ Revise (unresolved)</span></td><td>The median imputation for &#x27;age&#x27; changes the mean from 29.699 to 29.362, indicating a slight shift; however, it still retains the minority percentage. It would be safer if we ensured no significant impact on distribution with a more careful selection of imputation method.</td></tr><tr><td>FIX04</td><td>imputation/drop_rows on <code>age</code></td><td><span class='chip chip-critical'>✗ Vetoed</span></td><td>The drop_rows method for &#x27;age&#x27; leads to a notable increase in minority class share from 38.38% to 40.62%, indicating a concerning shift in class distribution.</td></tr><tr><td>FIX05</td><td>imputation/mode on <code>embarked</code></td><td><span class='chip chip-good'>✓ Approved</span></td><td>The mode imputation for &#x27;embarked&#x27; maintains all statistics constant, with no impact on the composition or minority share, making it a harmless mechanical fix.</td></tr><tr><td>FIX06</td><td>imputation/mode on <code>embark_town</code></td><td><span class='chip chip-good'>✓ Approved</span></td><td>The mode imputation for &#x27;embark_town&#x27; results in no changes to the distribution or minority share, hence it is an acceptable fix.</td></tr><tr><td>FIX07</td><td>outlier_handling/remove_rows on <code>age</code></td><td><span class='chip chip-good'>✓ Approved</span></td><td>Removing the 11 outliers in the &#x27;age&#x27; column results in a slight change in minority percentage from 38.38% to 38.75%, but maintains overall integrity with respect to other metrics and shows minor shift.</td></tr><tr><td>FIX08</td><td>outlier_handling/remove_rows on <code>sibsp</code></td><td><span class='chip chip-critical'>✗ Vetoed</span></td><td>Removing 46 rows from the &#x27;sibsp&#x27; column results in a notable increase in minority class share from 38.38% to 39.64%, indicating significant data distortion.</td></tr><tr><td>FIX09</td><td>outlier_handling/remove_rows on <code>parch</code></td><td><span class='chip chip-critical'>✗ Vetoed</span></td><td>Removing 213 rows from the &#x27;parch&#x27; column significantly decreases the minority class share from 38.38% to 34.37%, demonstrating a concerning data shift.</td></tr><tr><td>FIX10</td><td>outlier_handling/remove_rows on <code>fare</code></td><td><span class='chip chip-critical'>✗ Vetoed</span></td><td>Removing 116 rows based on outlier detection in &#x27;fare&#x27; leads to a drop in minority class share from 38.38% to 33.94%, indicating significant data distortion.</td></tr><tr><td>FIX11</td><td>class_rebalancing/undersample on <code>survived</code></td><td><span class='chip chip-good'>✓ Approved</span></td><td>The undersampling method effectively balances the target classes from 1.61 to 1.0 without significant distortion, as the minority percentage equalizes to 50.0%. This is a safe approach for the imbalance issue.</td></tr><tr><td>FIX12</td><td>class_rebalancing/oversample on <code>survived</code></td><td><span class='chip chip-critical'>✗ Vetoed</span></td><td>Oversampling the &#x27;survived&#x27; class results in a drastic increase in total rows from 891 to 1098, which alters the original distribution significantly with a minority percentage also adjusting to 50.0%, indicating significant data distortion through oversampling.</td></tr><tr><td>FIX03-R1</td><td>imputation/drop_rows on <code>age</code></td><td><span class='chip chip-critical'>✗ Vetoed</span></td><td>Dropping 177 rows results in a significant reduction of the dataset from 891 rows to 714 rows, which shifts the minority percentage (minority_pct_before 38.38% to minority_pct_after 40.62%) by more than 2 percentage points, indicating a composition shift in the data that could distort the model.</td></tr></table></div></div>
+
+<div class="card"><h2>Missing values by column — before → after</h2>
+<div class='legend'><span><span class='key' style='background:var(--s1-light)'></span>Before</span><span><span class='key' style='background:var(--s1)'></span>After</span></div><div class='drow'><span class='dlabel'>deck</span><div class='track'><div class='connector' style='left:0.0%;width:94.0%'></div><span class='dot b' style='left:94.0%' title='deck before: 77.22% missing'></span><span class='dot a' style='left:0.0%' title='deck after: 0.0% missing'></span></div><span class='dvals'>77.22% <span class='arrow'>→</span> 0.0%</span></div><div class='drow'><span class='dlabel'>age</span><div class='track'><div class='connector' style='left:24.1%;width:0.1%'></div><span class='dot b' style='left:24.2%' title='age before: 19.87% missing'></span><span class='dot a' style='left:24.1%' title='age after: 19.79% missing'></span></div><span class='dvals'>19.87% <span class='arrow'>→</span> 19.79%</span></div><div class='drow'><span class='dlabel'>embarked</span><div class='track'><div class='connector' style='left:0.0%;width:0.3%'></div><span class='dot b' style='left:0.3%' title='embarked before: 0.22% missing'></span><span class='dot a' style='left:0.0%' title='embarked after: 0.0% missing'></span></div><span class='dvals'>0.22% <span class='arrow'>→</span> 0.0%</span></div><div class='drow'><span class='dlabel'>embark_town</span><div class='track'><div class='connector' style='left:0.0%;width:0.3%'></div><span class='dot b' style='left:0.3%' title='embark_town before: 0.22% missing'></span><span class='dot a' style='left:0.0%' title='embark_town after: 0.0% missing'></span></div><span class='dvals'>0.22% <span class='arrow'>→</span> 0.0%</span></div><div class='axis'><span></span><div class='ticks'><span>0%</span><span>77% missing</span></div><span></span></div></div>
+
+<div class="card"><h2>Class balance (survived) —
+unchanged is the point</h2>
+<div class='legend'><span><span class='key' style='background:var(--s1)'></span>survived = 0</span><span><span class='key' style='background:var(--s2)'></span>survived = 1</span></div><div class='cbrow'><span>Before</span><div class='cbar'><div class='seg c1' style='width:61.6%' title='Before: survived=0 61.6%'><span>61.6%</span></div><div class='seg c2' style='width:38.4%' title='Before: survived=1 38.4%'><span>38.4%</span></div></div></div><div class='cbrow'><span>After</span><div class='cbar'><div class='seg c1' style='width:50.0%' title='After: survived=0 50.0%'><span>50.0%</span></div><div class='seg c2' style='width:50.0%' title='After: survived=1 50.0%'><span>50.0%</span></div></div></div>
+<p class="sub">Resampling fixes that would have shifted this distribution
+were vetoed; rebalancing was done by sample weight instead, when approved.</p>
+</div>
+
+<div class="card"><h2>Dataset shape</h2>
+<div class="tablewrap"><table>
+<tr><th>Metric</th><th class="num">Before</th><th class="num">After</th></tr>
+<tr><td>Rows</td><td class="num">891</td><td class="num">682</td></tr>
+<tr><td>Columns</td><td class="num">15</td>
+<td class="num">15</td></tr>
+<tr><td>Missing cells</td><td class="num">869</td>
+<td class="num">135</td></tr>
+</table></div></div>
+
+<div class="card"><h2>Applied fixes, in order</h2>
+<div class="tablewrap"><table>
+<tr><th class="num">Step</th><th>Fix</th><th class="num">Rows</th></tr>
+<tr><td class='num'>1</td><td>imputation/mode on deck</td><td class='num'>891 → 891</td></tr><tr><td class='num'>2</td><td>imputation/mode on embarked</td><td class='num'>891 → 891</td></tr><tr><td class='num'>3</td><td>imputation/mode on embark_town</td><td class='num'>891 → 891</td></tr><tr><td class='num'>4</td><td>outlier_handling/remove_rows on age</td><td class='num'>891 → 880</td></tr><tr><td class='num'>5</td><td>class_rebalancing/undersample on survived</td><td class='num'>880 → 682</td></tr></table></div></div>
+
+<footer>Cleaned data: <code>data/titanic_cleaned.csv</code> ·
+full audit trail: <code>logs/run_20260720_232122.json</code> ·
+per-step snapshots: <code>logs/run_20260720_232122_snapshots/</code></footer>
+</main></body></html>

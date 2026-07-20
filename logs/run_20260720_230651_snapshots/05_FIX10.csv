@@ -1,0 +1,595 @@
+customer_id,age,gender,has_partner,contract_type,tenure_months,monthly_charges,total_charges,churn
+C10000,44.0,female,yes,Month-to-month,7.0,57.7,403.90,1
+C10001,24.0,female,yes,One year,55.0,62.41,"3,432.55",0
+C10002,68.0,female,no,Month-to-month,47.0,58.7,"2,758.90",0
+C10003,70.0,female,yes,One year,32.0,68.81,"2,201.92",0
+C10004,64.0,female,no,Month-to-month,31.0,101.79,"3,155.49",0
+C10005,56.0,male,no,Month-to-month,61.0,15.0,915.00,0
+C10006,42.0,female,yes,Month-to-month,7.0,59.08,413.56,0
+C10007,51.0,female,no,Two year,50.0,69.41,"3,470.50",0
+C10008,50.0,female,no,One year,15.0,72.4,"1,086.00",0
+C10009,28.0,female,no,Month-to-month,7.0,55.7,389.90,1
+C10010,23.0,male,no,One year,38.0,21.08,801.04,0
+C10011,33.0,female,no,Month-to-month,70.0,73.2,"5,124.00",0
+C10012,46.0,male,no,Month-to-month,53.0,108.18,"5,733.54",0
+C10013,27.0,male,yes,Month-to-month,55.0,65.225,"3,575.00",0
+C10014,24.0,male,no,Two year,51.0,86.6,"4,416.60",0
+C10015,70.0,male,no,One year,56.0,56.79,"3,180.24",1
+C10016,46.5,male,no,One year,37.0,63.47,"2,348.39",0
+C10017,54.0,male,no,Month-to-month,10.0,38.68,386.80,0
+C10018,50.0,female,no,Month-to-month,60.0,56.64,"3,398.40",0
+C10019,63.0,female,no,One year,32.0,97.5,"3,120.00",0
+C10020,63.0,male,no,Month-to-month,36.0,65.225,"2,340.00",0
+C10021,36.0,female,yes,Two year,27.0,65.225,"1,755.00",0
+C10022,70.0,male,yes,One year,13.0,94.44,"1,227.72",0
+C10023,41.0,female,no,Month-to-month,66.0,75.98,"5,014.68",1
+C10024,69.0,male,no,One year,56.0,108.6,"6,081.60",0
+C10025,43.0,female,no,Two year,46.0,75.97,"3,494.62",0
+C10026,24.0,male,yes,Month-to-month,29.0,65.225,"1,885.00",0
+C10027,65.0,female,no,One year,59.0,57.59,"3,397.81",0
+C10028,19.0,male,no,Two year,39.0,66.66,"2,599.74",0
+C10029,46.5,female,no,Month-to-month,32.0,47.56,"1,521.92",0
+C10030,20.0,male,no,Two year,32.0,89.74,"2,871.68",1
+C10031,30.0,female,no,Month-to-month,17.0,35.54,604.18,1
+C10032,55.0,female,no,One year,7.0,84.56,591.92,1
+C10033,46.5,female,no,One year,40.0,60.23,"2,409.20",0
+C10034,43.0,female,no,One year,64.0,65.225, ,0
+C10035,25.0,female,no,Month-to-month,5.0,83.77,418.85,0
+C10036,32.0,male,no,One year,500.0,110.52,"55,260.00",0
+C10037,73.0,male,yes,Month-to-month,59.0,83.27,"4,912.93",0
+C10038,63.0,male,yes,Month-to-month,20.0,25.7,514.00,0
+C10039,24.0,male,no,Month-to-month,45.0,63.33,"2,849.85",0
+C10040,41.0,female,no,One year,12.0,35.7,428.40,1
+C10041,34.0,female,no,Month-to-month,54.0,52.04,"2,810.16",0
+C10042,29.0,female,yes,Month-to-month,50.0,102.78,"5,139.00",0
+C10043,70.0,female,no,Two year,500.0,80.94,"40,470.00",0
+C10044,56.0,female,yes,Month-to-month,5.0,47.53,237.65,0
+C10045,29.0,female,no,Month-to-month,69.0,65.225,"4,485.00",0
+C10046,58.0,female,no,Month-to-month,32.0,65.82,"2,106.24",0
+C10047,43.0,male,no,Month-to-month,64.0,34.59,"2,213.76",0
+C10048,46.5,female,no,One year,49.0,65.225,"3,185.00",0
+C10049,45.0,female,yes,Month-to-month,56.0,65.225,"3,640.00",0
+C10050,29.0,male,no,Month-to-month,54.0,93.88,"5,069.52",0
+C10051,33.0,male,no,Two year,14.0,80.22,"1,123.08",0
+C10052,72.0,female,no,Two year,26.0,15.0, ,0
+C10053,62.0,female,no,One year,34.0,72.61,"2,468.74",0
+C10054,26.0,female,yes,Two year,36.0,66.8,"2,404.80",0
+C10055,70.0,female,yes,Two year,4.0,75.35,301.40,0
+C10056,53.0,male,yes,Month-to-month,39.0,105.41,"4,110.99",0
+C10057,72.0,male,yes,One year,11.0,15.0,165.00,1
+C10058,64.0,female,yes,One year,53.0,50.22,"2,661.66",0
+C10059,39.0,female,no,Month-to-month,49.0,79.77,"3,908.73",0
+C10060,51.0,female,no,Month-to-month,66.0,25.46,"1,680.36",0
+C10061,50.0,female,yes,Month-to-month,53.0,101.9,"5,400.70",0
+C10062,62.0,male,yes,One year,27.0,74.21,"2,003.67",0
+C10063,46.5,female,yes,One year,69.0,86.16,"5,945.04",0
+C10064,38.0,male,no,One year,30.0,50.73,"1,521.90",0
+C10065,33.0,male,yes,Month-to-month,24.0,85.34,"2,048.16",0
+C10066,36.0,male,no,Month-to-month,65.0,91.71,"5,961.15",0
+C10067,27.0,male,no,Month-to-month,27.0,70.82,"1,912.14",0
+C10068,20.0,female,yes,Month-to-month,6.0,70.86,425.16,0
+C10069,76.0,male,no,Two year,34.0,71.76,"2,439.84",0
+C10070,22.0,male,no,Two year,57.0,43.42,"2,474.94",0
+C10071,73.0,female,no,Two year,14.0,61.31,858.34,0
+C10072,18.0,female,yes,Two year,33.0,61.19,"2,019.27",0
+C10073,66.0,male,no,Two year,10.0,74.58,745.80,0
+C10074,38.0,male,no,Month-to-month,49.0,90.0,"4,410.00",0
+C10075,50.0,male,no,Month-to-month,34.0,38.54,"1,310.36",0
+C10076,35.0,female,no,Month-to-month,24.0,61.87,"1,484.88",1
+C10077,48.0,male,yes,Month-to-month,17.0,102.04,"1,734.68",0
+C10078,45.0,male,no,Month-to-month,41.0,46.41,"1,902.81",0
+C10079,50.0,male,no,Month-to-month,48.0,44.44,"2,133.12",0
+C10080,42.0,female,yes,Two year,67.0,70.06,"4,694.02",0
+C10081,51.0,male,no,Month-to-month,32.0,86.11,"2,755.52",0
+C10082,69.0,female,no,Two year,12.0,65.29,783.48,0
+C10083,44.0,male,no,One year,60.0,98.22,"5,893.20",0
+C10084,40.0,female,yes,One year,45.0,86.42,"3,888.90",0
+C10085,26.0,male,yes,One year,50.0,86.05,"4,302.50",0
+C10086,40.0,male,no,Month-to-month,7.0,65.225,455.00,0
+C10088,29.0,female,no,Month-to-month,55.0,59.87, ,1
+C10089,77.0,female,no,Two year,60.0,65.225,"3,900.00",0
+C10090,23.0,male,no,Month-to-month,31.0,105.11,"3,258.41",0
+C10091,47.0,male,no,Month-to-month,58.0,53.56,"3,106.48",0
+C10092,46.5,female,yes,One year,60.0,67.7,"4,062.00",0
+C10093,77.0,female,yes,One year,28.0,97.74,"2,736.72",1
+C10094,27.0,male,yes,Month-to-month,64.0,24.94,"1,596.16",1
+C10095,28.0,male,no,One year,21.0,33.71,707.91,0
+C10096,41.0,female,yes,Month-to-month,18.0,24.97, ,0
+C10097,52.0,female,yes,One year,49.0,45.15,"2,212.35",1
+C10098,46.5,female,no,Month-to-month,46.0,65.225,"2,990.00",0
+C10099,30.0,female,yes,Month-to-month,10.0,78.1,781.00,0
+C10100,28.0,female,yes,Month-to-month,60.0,71.91,"4,314.60",0
+C10101,33.0,male,no,Month-to-month,15.0,29.68,445.20,0
+C10102,72.0,male,yes,Month-to-month,58.0,15.0,870.00,1
+C10103,19.0,male,no,Month-to-month,1.0,66.36,66.36,0
+C10104,41.0,male,no,Month-to-month,57.0,53.21,"3,032.97",0
+C10105,25.0,male,yes,Month-to-month,56.0,65.225,"3,640.00",0
+C10106,27.0,male,no,Month-to-month,56.0,82.55,"4,622.80",0
+C10107,74.0,female,no,Month-to-month,48.0,68.46,"3,286.08",0
+C10108,18.0,male,no,One year,34.0,84.0,"2,856.00",0
+C10109,37.0,male,no,Two year,51.0,70.73,"3,607.23",0
+C10110,74.0,female,no,Month-to-month,20.0,78.25,"1,565.00",0
+C10111,55.0,female,no,Two year,56.0,47.38,"2,653.28",0
+C10112,22.0,female,no,Month-to-month,40.0,60.51,"2,420.40",0
+C10113,46.0,female,yes,Month-to-month,33.0,69.92,"2,307.36",0
+C10114,78.0,female,no,One year,36.0,85.51,"3,078.36",0
+C10115,42.0,male,no,One year,41.0,55.16,"2,261.56",0
+C10116,50.0,male,no,Two year,3.0,78.03,234.09,0
+C10117,46.5,female,yes,Month-to-month,10.0,58.35,583.50,0
+C10118,58.0,male,yes,One year,18.0,62.06,"1,117.08",0
+C10119,29.0,male,no,Month-to-month,9.0,85.74,771.66,0
+C10120,70.0,male,no,Month-to-month,32.0,15.17,485.44,1
+C10121,46.5,male,no,Month-to-month,48.0,32.59,"1,564.32",0
+C10122,26.0,male,yes,Two year,47.0,27.95,"1,313.65",0
+C10123,68.0,male,yes,Month-to-month,34.0,15.0,510.00,0
+C10124,220.0,female,no,Two year,61.0,48.04,"2,930.44",0
+C10125,63.0,female,yes,One year,41.0,83.74,"3,433.34",0
+C10126,46.5,male,no,One year,6.0,57.88,347.28,0
+C10127,47.0,female,yes,One year,55.0,65.225,"3,575.00",0
+C10128,70.0,male,yes,Two year,41.0,65.225,"2,665.00",0
+C10129,27.0,female,yes,Month-to-month,46.0,98.19,"4,516.74",1
+C10130,46.5,female,no,Month-to-month,41.0,63.27,"2,594.07",0
+C10131,75.0,male,no,One year,40.0,98.84,"3,953.60",0
+C10132,60.0,female,no,Month-to-month,7.0,67.3,471.10,0
+C10133,39.0,female,no,Month-to-month,40.0,44.07,"1,762.80",0
+C10134,46.5,female,yes,Month-to-month,57.0,50.14,"2,857.98",0
+C10135,21.0,female,no,Month-to-month,22.0,65.225,"1,430.00",1
+C10136,75.0,female,yes,Month-to-month,43.0,65.225,"2,795.00",0
+C10137,39.0,male,yes,Month-to-month,3.0,56.05,168.15,0
+C10138,21.0,female,no,Two year,25.0,85.09, ,0
+C10139,67.0,female,yes,Month-to-month,32.0,108.02,"3,456.64",0
+C10140,46.5,female,no,Two year,70.0,30.45,"2,131.50",0
+C10141,56.0,male,no,Two year,16.0,74.82,"1,197.12",0
+C10142,21.0,female,no,Month-to-month,20.0,38.99,779.80,0
+C10143,64.0,male,no,One year,30.0,76.87,"2,306.10",1
+C10144,57.0,female,no,One year,71.0,61.72,"4,382.12",0
+C10145,67.0,male,yes,One year,61.0,19.23,"1,173.03",0
+C10146,69.0,female,yes,Month-to-month,3.0,88.21,264.63,0
+C10147,46.5,female,yes,Month-to-month,17.0,49.87, ,0
+C10148,31.0,male,no,Month-to-month,59.0,51.65,"3,047.35",0
+C10149,75.0,female,no,One year,5.0,38.26,191.30,0
+C10150,50.0,male,yes,Two year,61.0,48.64,"2,967.04",1
+C10151,45.0,female,no,One year,20.0,75.7,"1,514.00",0
+C10152,35.0,female,no,One year,66.0,60.27,"3,977.82",0
+C10153,46.5,male,no,Two year,21.0,73.22,"1,537.62",0
+C10154,46.5,male,no,One year,31.0,65.225,"2,015.00",0
+C10155,18.0,male,no,Month-to-month,47.0,98.02,"4,606.94",1
+C10156,52.0,male,no,Two year,9.0,56.43,507.87,0
+C10157,46.5,female,no,Month-to-month,40.0,28.08,"1,123.20",0
+C10158,35.0,female,yes,Month-to-month,36.0,91.68,"3,300.48",0
+C10159,35.0,male,no,Month-to-month,56.0,56.71,"3,175.76",0
+C10160,72.0,female,yes,Two year,71.0,92.86,"6,593.06",0
+C10161,21.0,male,no,Month-to-month,48.0,74.58,"3,579.84",1
+C10162,42.0,female,yes,Month-to-month,30.0,61.72,"1,851.60",0
+C10163,46.0,male,yes,Month-to-month,29.0,65.225,"1,885.00",0
+C10164,67.0,female,yes,Month-to-month,30.0,113.78,"3,413.40",0
+C10165,25.0,female,no,Month-to-month,58.0,116.92,"6,781.36",1
+C10166,44.0,male,yes,One year,23.0,66.73,"1,534.79",0
+C10167,27.0,female,yes,Two year,12.0,69.0,828.00,0
+C10168,66.0,female,no,Month-to-month,24.0,91.91,"2,205.84",0
+C10169,57.0,male,no,Month-to-month,2.0,43.86,87.72,1
+C10170,46.5,male,no,Month-to-month,8.0,73.33,586.64,0
+C10171,42.0,female,no,Month-to-month,7.0,64.35,450.45,0
+C10172,27.0,male,no,One year,55.0,72.85,"4,006.75",1
+C10173,75.0,male,yes,One year,52.0,44.17,"2,296.84",1
+C10174,58.0,male,yes,One year,50.0,25.26,"1,263.00",0
+C10175,37.0,female,no,Month-to-month,33.0,15.0,495.00,0
+C10176,43.0,male,yes,One year,51.0,37.07,"1,890.57",0
+C10177,63.0,male,no,Month-to-month,12.0,53.53,642.36,0
+C10178,46.5,female,no,Month-to-month,64.0,57.67,"3,690.88",0
+C10179,46.0,female,no,Two year,36.0,113.43,"4,083.48",0
+C10180,36.0,female,no,One year,67.0,92.65,"6,207.55",0
+C10181,58.0,male,no,Two year,500.0,40.95,"20,475.00",1
+C10182,58.0,female,no,Two year,36.0,73.69,"2,652.84",0
+C10183,55.0,female,no,One year,50.0,54.82,"2,741.00",0
+C10184,46.5,male,yes,Two year,36.0,57.89,"2,084.04",0
+C10185,47.0,female,yes,Month-to-month,32.0,69.63,"2,228.16",0
+C10186,56.0,female,no,Month-to-month,12.0,65.225, ,0
+C10187,76.0,male,yes,Month-to-month,28.0,65.225,"1,820.00",1
+C10188,50.0,male,no,Month-to-month,17.0,91.6,"1,557.20",0
+C10189,39.0,female,yes,Month-to-month,22.0,36.45,801.90,0
+C10190,52.0,male,no,Month-to-month,49.0,65.16,"3,192.84",0
+C10192,23.0,male,no,One year,44.0,70.58,"3,105.52",0
+C10193,60.0,male,no,One year,26.0,100.83, ,0
+C10194,79.0,male,yes,Month-to-month,69.0,67.29,"4,643.01",0
+C10195,70.0,female,no,One year,7.0,79.52,556.64,0
+C10196,54.0,male,yes,Month-to-month,25.0,63.58,"1,589.50",0
+C10197,20.0,male,no,Month-to-month,9.0,60.74,546.66,0
+C10198,46.5,female,no,Month-to-month,25.0,45.51,"1,137.75",0
+C10199,45.0,male,no,Month-to-month,69.0,75.76,"5,227.44",0
+C10200,35.0,female,no,Month-to-month,27.0,43.71,"1,180.17",0
+C10201,73.0,male,no,Two year,65.0,81.64,"5,306.60",0
+C10202,64.0,male,yes,One year,36.0,92.13,"3,316.68",0
+C10203,250.0,male,no,One year,50.0,65.225,"3,250.00",0
+C10204,35.0,male,no,Month-to-month,33.0,57.84,"1,908.72",0
+C10205,79.0,male,no,Two year,19.0,76.35,"1,450.65",0
+C10206,46.0,female,no,One year,55.0,57.28,"3,150.40",1
+C10207,50.0,male,yes,Month-to-month,69.0,88.39,"6,098.91",1
+C10208,64.0,female,yes,One year,19.0,19.21,364.99,0
+C10209,58.0,female,yes,Month-to-month,56.0,56.61,"3,170.16",0
+C10210,28.0,male,yes,Month-to-month,19.0,15.23,289.37,0
+C10211,36.0,female,no,Month-to-month,51.0,27.62,"1,408.62",0
+C10212,40.0,male,no,Month-to-month,57.0,99.1,"5,648.70",1
+C10213,76.0,male,no,Month-to-month,32.0,87.38,"2,796.16",0
+C10214,62.0,male,no,Month-to-month,53.0,47.01,"2,491.53",0
+C10215,40.0,female,no,Month-to-month,20.0,27.44,548.80,0
+C10216,63.0,female,no,Two year,6.0,15.0,90.00,0
+C10217,63.0,male,yes,Month-to-month,7.0,51.41,359.87,0
+C10219,42.0,female,yes,Month-to-month,65.0,75.87,"4,931.55",0
+C10220,73.0,male,no,Two year,10.0,51.01,510.10,0
+C10221,46.5,female,no,One year,33.0,76.63,"2,528.79",1
+C10222,27.0,female,no,Two year,50.0,25.98,"1,299.00",0
+C10223,62.0,female,no,Month-to-month,15.0,65.225,975.00,1
+C10224,54.0,female,yes,Month-to-month,52.0,67.49,"3,509.48",0
+C10225,49.0,male,no,One year,22.0,62.85,"1,382.70",0
+C10226,62.0,male,no,Month-to-month,58.0,84.77,"4,916.66",0
+C10227,74.0,female,no,Two year,42.0,73.62,"3,092.04",0
+C10228,38.0,male,no,Two year,39.0,81.71,"3,186.69",0
+C10229,43.0,male,no,Month-to-month,13.0,47.79,621.27,0
+C10230,29.0,female,no,Two year,33.0,65.225,"2,145.00",0
+C10231,58.0,male,no,One year,61.0,105.72,"6,448.92",0
+C10232,42.0,male,no,Month-to-month,2.0,40.75,81.50,0
+C10233,39.0,female,no,Month-to-month,54.0,42.81,"2,311.74",0
+C10234,61.0,male,no,Month-to-month,35.0,98.39,"3,443.65",0
+C10235,43.0,male,no,Two year,52.0,65.225,"3,380.00",1
+C10236,46.0,female,yes,Month-to-month,48.0,100.1,"4,804.80",0
+C10237,45.0,male,no,Month-to-month,31.0,65.225,"2,015.00",0
+C10238,220.0,male,yes,One year,22.0,101.38,"2,230.36",0
+C10239,25.0,male,yes,Month-to-month,45.0,68.29, ,0
+C10240,69.0,female,no,Month-to-month,10.0,71.46,714.60,0
+C10241,23.0,male,yes,One year,42.0,65.225,"2,730.00",0
+C10242,38.0,female,yes,Month-to-month,7.0,55.96,391.72,0
+C10243,59.0,male,yes,Month-to-month,47.0,41.47,"1,949.09",0
+C10244,26.0,male,no,Month-to-month,45.0,53.79,"2,420.55",0
+C10245,46.5,female,no,Month-to-month,6.0,76.31,457.86,0
+C10246,46.5,female,no,Month-to-month,54.0,25.86,"1,396.44",0
+C10247,59.0,female,yes,One year,30.0,80.94,"2,428.20",0
+C10248,36.0,male,no,Two year,56.0,51.53,"2,885.68",0
+C10249,19.0,female,no,Month-to-month,3.0,93.7,281.10,0
+C10250,73.0,female,no,Two year,13.0,65.225,845.00,0
+C10251,38.0,male,no,One year,36.0,45.34,"1,632.24",0
+C10252,67.0,male,yes,One year,14.0,22.84,319.76,1
+C10253,30.0,female,no,One year,24.0,44.34,"1,064.16",0
+C10254,28.0,male,no,One year,47.0,71.19, ,0
+C10255,66.0,female,no,Two year,11.0,60.52,665.72,0
+C10256,76.0,female,no,Month-to-month,49.0,58.67,"2,874.83",0
+C10257,71.0,male,no,Month-to-month,8.0,61.02,488.16,0
+C10258,64.0,male,no,Month-to-month,13.0,70.08,911.04,0
+C10259,33.0,male,yes,Month-to-month,42.0,39.79,"1,671.18",0
+C10260,74.0,male,no,One year,57.0,82.67,"4,712.19",0
+C10261,59.0,male,no,Month-to-month,13.0,81.57,"1,060.41",1
+C10262,28.0,female,yes,Month-to-month,22.0,74.63,"1,641.86",0
+C10263,26.0,male,no,Month-to-month,66.0,78.91,"5,208.06",0
+C10264,72.0,female,yes,Month-to-month,71.0,72.41,"5,141.11",0
+C10265,35.0,male,no,One year,42.0,65.225,"2,730.00",1
+C10266,65.0,male,yes,One year,32.0,62.82,"2,010.24",0
+C10267,26.0,male,no,Month-to-month,25.0,57.32,"1,433.00",0
+C10268,35.0,female,yes,Month-to-month,44.0,46.16,"2,031.04",0
+C10269,35.0,male,no,Month-to-month,42.0,39.19,"1,645.98",0
+C10270,35.0,male,no,Month-to-month,21.0,33.89,711.69,1
+C10271,59.0,female,yes,One year,2.0,42.78,85.56,0
+C10272,74.0,female,no,One year,11.0,63.23,695.53,0
+C10273,74.0,male,no,Month-to-month,69.0,73.36,"5,061.84",0
+C10274,63.0,female,no,Month-to-month,30.0,66.28,"1,988.40",0
+C10275,30.0,male,yes,Two year,35.0,45.86,"1,605.10",0
+C10276,77.0,male,no,One year,34.0,87.5,"2,975.00",0
+C10277,51.0,female,yes,Month-to-month,56.0,83.49,"4,675.44",0
+C10278,51.0,male,yes,Month-to-month,5.0,61.01,305.05,0
+C10279,61.0,male,no,Month-to-month,6.0,48.68,292.08,0
+C10280,65.0,female,no,Two year,20.0,78.71,"1,574.20",0
+C10281,77.0,male,no,Month-to-month,35.0,65.225, ,0
+C10282,54.0,female,yes,Month-to-month,48.0,28.8,"1,382.40",0
+C10283,55.0,female,no,Two year,35.0,63.3,"2,215.50",0
+C10284,46.5,female,no,One year,32.0,71.55,"2,289.60",0
+C10285,33.0,female,no,Month-to-month,67.0,42.51,"2,848.17",0
+C10286,37.0,female,no,Month-to-month,12.0,69.75,837.00,0
+C10287,56.0,female,yes,Month-to-month,41.0,28.63,"1,173.83",0
+C10288,21.0,male,yes,One year,39.0,98.4,"3,837.60",0
+C10289,37.0,male,no,Month-to-month,34.0,96.2,"3,270.80",0
+C10290,62.0,female,no,Two year,58.0,58.69,"3,404.02",0
+C10291,78.0,female,yes,Two year,19.0,74.09,"1,407.71",0
+C10292,50.0,male,yes,Month-to-month,68.0,15.0,"1,020.00",0
+C10293,46.5,female,yes,One year,24.0,65.225,"1,560.00",0
+C10294,45.0,male,no,Month-to-month,39.0,57.66,"2,248.74",0
+C10295,60.0,female,yes,Month-to-month,37.0,38.2,"1,413.40",0
+C10296,51.0,male,no,One year,61.0,82.86,"5,054.46",1
+C10297,19.0,male,no,Month-to-month,32.0,114.93,"3,677.76",0
+C10298,51.0,male,yes,Month-to-month,21.0,35.58,747.18,0
+C10299,42.0,male,no,Month-to-month,2.0,44.06,88.12,0
+C10300,61.0,male,no,Month-to-month,26.0,70.89,"1,843.14",0
+C10301,72.0,male,no,Month-to-month,59.0,105.28,"6,211.52",0
+C10302,77.0,male,yes,One year,1.0,65.225,65.00,0
+C10303,55.0,male,no,Two year,64.0,71.23,"4,558.72",0
+C10304,40.0,male,yes,One year,39.0,110.53,"4,310.67",0
+C10305,45.0,male,no,Two year,10.0,23.71,237.10,0
+C10306,28.0,male,no,Month-to-month,22.0,32.97,725.34,0
+C10307,76.0,male,yes,Two year,40.0,65.225,"2,600.00",0
+C10308,70.0,male,yes,Month-to-month,23.0,51.99,"1,195.77",0
+C10309,70.0,male,no,Month-to-month,8.0,85.32,682.56,0
+C10310,38.0,male,yes,Two year,48.0,71.04,"3,409.92",0
+C10311,37.0,female,yes,Month-to-month,48.0,20.63,990.24,0
+C10312,46.5,female,no,Month-to-month,9.0,77.89,701.01,0
+C10313,51.0,female,yes,Month-to-month,20.0,50.56,"1,011.20",0
+C10314,61.0,female,yes,Month-to-month,18.0,96.86,"1,743.48",1
+C10315,48.0,female,no,Month-to-month,47.0,49.31,"2,317.57",0
+C10316,46.5,male,yes,Month-to-month,52.0,49.08,"2,552.16",0
+C10317,57.0,female,no,Two year,52.0,78.53,"4,083.56",0
+C10318,68.0,female,no,Month-to-month,67.0,84.07,"5,632.69",0
+C10319,38.0,female,no,Month-to-month,55.0,76.2,"4,191.00",0
+C10320,68.0,female,yes,Month-to-month,23.0,65.225,"1,495.00",0
+C10321,33.0,male,no,Two year,8.0,65.225,520.00,0
+C10322,42.0,female,yes,Month-to-month,44.0,65.225,"2,860.00",0
+C10323,74.0,female,no,Month-to-month,66.0,70.88,"4,678.08",0
+C10324,77.0,male,yes,Month-to-month,70.0,65.225,"4,550.00",0
+C10325,75.0,female,no,One year,17.0,76.16,"1,294.72",0
+C10326,37.0,male,yes,One year,17.0,65.225,"1,105.00",0
+C10327,70.0,female,yes,One year,3.0,32.93,98.79,0
+C10328,76.0,female,no,One year,11.0,82.85,911.35,0
+C10329,78.0,male,yes,Month-to-month,40.0,71.04,"2,841.60",0
+C10330,19.0,female,yes,Month-to-month,39.0,49.65,"1,936.35",0
+C10331,64.0,male,no,Month-to-month,27.0,101.28,"2,734.56",0
+C10332,79.0,female,no,Month-to-month,23.0,53.98,"1,241.54",0
+C10333,65.0,female,yes,Month-to-month,59.0,65.8,"3,882.20",0
+C10334,190.0,female,no,Month-to-month,33.0,71.72,"2,366.76",0
+C10335,65.0,female,no,Month-to-month,58.0,65.225,"3,770.00",0
+C10336,24.0,male,no,One year,69.0,76.78,"5,297.82",0
+C10337,47.0,male,no,Month-to-month,23.0,65.225,"1,495.00",0
+C10338,56.0,male,no,One year,15.0,54.71,820.65,0
+C10339,46.0,male,no,One year,999.0,99.07,"98,970.93",0
+C10340,61.0,male,no,Month-to-month,46.0,38.99,"1,793.54",0
+C10341,32.0,male,no,Month-to-month,21.0,15.0,315.00,0
+C10342,55.0,male,yes,One year,45.0,105.27,"4,737.15",0
+C10344,57.0,female,yes,Month-to-month,65.0,54.87,"3,566.55",0
+C10345,35.0,male,no,Month-to-month,19.0,16.58,315.02,0
+C10346,36.0,female,no,One year,71.0,57.24,"4,064.04",1
+C10347,33.0,male,no,One year,67.0,57.84,"3,875.28",1
+C10348,46.0,male,no,Month-to-month,13.0,65.225,845.00,0
+C10349,54.0,female,no,Month-to-month,12.0,37.17,446.04,0
+C10350,40.0,male,yes,Two year,999.0,79.49,"79,410.51",0
+C10351,43.0,male,no,Month-to-month,4.0,78.11,312.44,0
+C10352,35.0,female,no,Two year,22.0,27.64,608.08,0
+C10353,31.0,male,yes,Month-to-month,31.0,82.48,"2,556.88",0
+C10354,58.0,male,no,Month-to-month,69.0,116.32,"8,026.08",1
+C10355,68.0,female,yes,Month-to-month,71.0,69.3,"4,920.30",0
+C10356,46.5,male,no,Month-to-month,11.0,56.57,622.27,0
+C10357,71.0,female,no,Two year,64.0,61.45,"3,932.80",0
+C10358,53.0,male,yes,Month-to-month,7.0,80.38,562.66,0
+C10359,28.0,female,yes,Two year,54.0,21.73,"1,173.42",0
+C10360,40.0,female,yes,Month-to-month,61.0,69.11,"4,215.71",0
+C10361,18.0,female,yes,Two year,64.0,55.24,"3,535.36",0
+C10362,20.0,female,no,Two year,16.0,111.2,"1,779.20",0
+C10363,38.0,male,yes,One year,64.0,60.65,"3,881.60",0
+C10364,46.0,female,yes,Month-to-month,9.0,106.7,960.30,0
+C10365,67.0,male,no,One year,37.0,37.41,"1,384.17",0
+C10366,26.0,female,no,Month-to-month,34.0,65.225,"2,210.00",0
+C10367,46.5,female,no,Two year,23.0,72.99,"1,678.77",0
+C10368,32.0,male,no,Month-to-month,2.0,43.27,86.54,0
+C10369,26.0,female,yes,Month-to-month,55.0,69.43,"3,818.65",0
+C10370,61.0,male,no,Month-to-month,24.0,95.31,"2,287.44",0
+C10371,66.0,female,yes,One year,47.0,56.91,"2,674.77",1
+C10372,55.0,female,no,Two year,30.0,22.7,681.00,0
+C10373,25.0,male,no,Month-to-month,27.0,64.56,"1,743.12",0
+C10374,25.0,female,no,One year,63.0,65.225,"4,095.00",0
+C10375,42.0,female,no,Two year,7.0,56.44,395.08,0
+C10376,45.0,male,no,Month-to-month,53.0,62.96,"3,336.88",0
+C10377,79.0,female,yes,Month-to-month,54.0,22.36,"1,207.44",0
+C10378,46.5,male,no,One year,27.0,24.61,664.47,0
+C10379,29.0,female,no,One year,19.0,65.225,"1,235.00",0
+C10380,76.0,male,no,Month-to-month,1.0,51.93,51.93,0
+C10381,27.0,female,no,Two year,67.0,65.225,"4,355.00",0
+C10382,19.0,female,yes,Month-to-month,68.0,84.62,"5,754.16",0
+C10383,44.0,male,no,Two year,18.0,65.225,"1,170.00",0
+C10384,42.0,male,yes,Two year,3.0,47.15,141.45,0
+C10385,56.0,female,yes,Two year,9.0,32.08,288.72,0
+C10386,72.0,female,yes,Month-to-month,5.0,85.9,429.50,0
+C10387,75.0,male,no,Month-to-month,60.0,73.73,"4,423.80",0
+C10389,78.0,male,yes,Month-to-month,11.0,75.5,830.50,0
+C10390,57.0,female,yes,One year,54.0,74.69,"4,033.26",0
+C10391,22.0,male,no,Month-to-month,13.0,60.83,790.79,0
+C10392,76.0,female,no,Month-to-month,27.0,85.42,"2,306.34",0
+C10393,26.0,female,yes,Month-to-month,43.0,80.63,"3,467.09",0
+C10394,54.0,female,yes,Month-to-month,52.0,96.29,"5,007.08",0
+C10395,67.0,male,no,Month-to-month,63.0,51.97,"3,274.11",0
+C10396,46.5,male,yes,One year,4.0,54.11,216.44,1
+C10397,46.5,female,no,One year,14.0,53.02,742.28,0
+C10398,47.0,female,no,Month-to-month,20.0,84.77,"1,695.40",0
+C10399,72.0,male,no,Two year,23.0,102.46,"2,356.58",1
+C10400,31.0,male,yes,Two year,71.0,53.53,"3,800.63",0
+C10401,59.0,male,no,Month-to-month,56.0,54.38,"3,045.28",0
+C10402,46.0,male,yes,One year,23.0,72.85,"1,675.55",0
+C10403,-3.0,male,no,Month-to-month,69.0,58.86,"4,061.34",1
+C10404,62.0,female,no,Month-to-month,36.0,65.225,"2,340.00",0
+C10405,69.0,male,no,Month-to-month,36.0,15.0,540.00,0
+C10406,53.0,female,no,Month-to-month,31.0,44.33,"1,374.23",0
+C10407,46.5,male,yes,Two year,11.0,45.44,499.84,0
+C10408,27.0,male,no,Two year,67.0,65.225,"4,355.00",0
+C10409,44.0,female,no,Two year,1.0,40.91,40.91,0
+C10410,49.0,male,yes,One year,13.0,42.12,547.56,0
+C10411,52.0,female,no,One year,17.0,65.225,"1,105.00",0
+C10412,33.0,male,no,Two year,20.0,92.82,"1,856.40",0
+C10413,49.0,female,no,Month-to-month,10.0,65.225,650.00,0
+C10414,36.0,female,no,Month-to-month,2.0,39.23,78.46,0
+C10415,60.0,female,no,One year,49.0,63.58,"3,115.42",0
+C10416,67.0,male,no,Month-to-month,69.0,91.23,"6,294.87",0
+C10417,58.0,male,yes,Month-to-month,9.0,40.6,365.40,0
+C10418,18.0,male,yes,Month-to-month,22.0,42.24,929.28,0
+C10419,79.0,female,yes,One year,36.0,78.96,"2,842.56",0
+C10420,19.0,male,no,Month-to-month,66.0,65.225,"4,290.00",0
+C10421,79.0,male,no,Month-to-month,50.0,81.19,"4,059.50",1
+C10422,19.0,male,no,Month-to-month,55.0,64.66,"3,556.30",0
+C10423,50.0,male,yes,Month-to-month,42.0,82.54,"3,466.68",0
+C10424,24.0,male,yes,Two year,30.0,39.12,"1,173.60",0
+C10425,23.0,male,no,Month-to-month,15.0,65.225,975.00,0
+C10426,46.5,male,yes,One year,62.0,59.73,"3,703.26",0
+C10427,63.0,female,yes,One year,58.0,34.6,"2,006.80",0
+C10428,25.0,male,no,Month-to-month,2.0,65.225,130.00,0
+C10429,78.0,male,yes,Two year,51.0,82.14,"4,189.14",0
+C10430,37.0,female,yes,One year,6.0,56.23,337.38,0
+C10431,37.0,female,no,One year,53.0,39.44,"2,090.32",0
+C10432,36.0,male,no,Month-to-month,59.0,62.6,"3,693.40",0
+C10433,46.0,female,yes,Month-to-month,10.0,93.2,932.00,0
+C10434,29.0,female,no,Two year,31.0,15.0,465.00,0
+C10435,44.0,female,no,One year,9.0,27.58,248.22,0
+C10436,31.0,female,no,Two year,41.0,41.93,"1,719.13",0
+C10437,46.5,female,no,Two year,66.0,65.225,"4,290.00",0
+C10438,40.0,male,no,Month-to-month,6.0,65.225,390.00,0
+C10439,59.0,male,no,One year,29.0,84.18,"2,441.22",1
+C10440,65.0,female,no,Month-to-month,70.0,36.5,"2,555.00",0
+C10441,39.0,female,no,One year,22.0,37.01,814.22,0
+C10442,46.5,male,yes,Month-to-month,10.0,76.2,762.00,0
+C10443,66.0,male,yes,Month-to-month,35.0,66.46,"2,326.10",0
+C10444,60.0,female,no,One year,37.0,78.72,"2,912.64",0
+C10445,69.0,male,yes,One year,48.0,60.31,"2,894.88",0
+C10446,74.0,female,no,One year,23.0,71.95,"1,654.85",0
+C10447,68.0,female,no,Month-to-month,68.0,68.95,"4,688.60",0
+C10448,76.0,female,no,Month-to-month,37.0,84.44,"3,124.28",1
+C10449,43.0,female,yes,Two year,21.0,85.18,"1,788.78",0
+C10450,42.0,female,no,Month-to-month,69.0,24.5,"1,690.50",0
+C10451,37.0,female,no,Month-to-month,66.0,15.0,990.00,0
+C10452,32.0,female,yes,One year,36.0,90.04,"3,241.44",0
+C10453,64.0,female,yes,Month-to-month,2.0,94.69,189.38,0
+C10454,62.0,female,yes,One year,43.0,39.48,"1,697.64",0
+C10455,46.5,male,yes,Month-to-month,40.0,18.5,740.00,0
+C10456,28.0,female,yes,Two year,11.0,67.48,742.28,0
+C10457,48.0,male,no,Two year,46.0,88.27,"4,060.42",0
+C10458,31.0,female,no,Two year,60.0,109.94,"6,596.40",0
+C10459,73.0,female,yes,One year,8.0,77.91,623.28,0
+C10460,34.0,male,yes,Month-to-month,52.0,55.71,"2,896.92",0
+C10461,26.0,male,yes,One year,10.0,42.67,426.70,0
+C10462,53.0,male,no,Two year,54.0,65.29,"3,525.66",0
+C10463,190.0,female,yes,One year,30.0,57.52,"1,725.60",0
+C10464,74.0,male,no,One year,1.0,65.225,65.00,1
+C10465,23.0,male,yes,One year,69.0,116.22,"8,019.18",0
+C10466,38.0,female,yes,One year,12.0,109.63,"1,315.56",0
+C10467,27.0,female,no,One year,43.0,93.4,"4,016.20",0
+C10468,37.0,male,yes,Month-to-month,13.0,41.98,545.74,0
+C10469,51.0,male,yes,Month-to-month,67.0,86.38,"5,787.46",0
+C10470,35.0,female,yes,One year,53.0,80.99,"4,292.47",0
+C10471,22.0,female,no,Month-to-month,58.0,76.06,"4,411.48",0
+C10472,49.0,female,no,Two year,31.0,65.225,"2,015.00",0
+C10473,21.0,male,no,One year,34.0,80.88, ,0
+C10474,32.0,male,no,Month-to-month,46.0,83.5,"3,841.00",0
+C10475,18.0,male,yes,Two year,56.0,80.92,"4,531.52",0
+C10476,23.0,female,no,One year,61.0,73.52,"4,484.72",0
+C10477,45.0,male,yes,One year,2.0,20.41,40.82,0
+C10478,70.0,male,no,Month-to-month,48.0,65.225, ,0
+C10479,66.0,female,no,Two year,8.0,51.1,408.80,0
+C10480,24.0,female,yes,Month-to-month,21.0,33.0,693.00,0
+C10481,20.0,female,no,One year,59.0,107.05,"6,315.95",0
+C10482,38.0,male,yes,Month-to-month,18.0,108.22,"1,947.96",0
+C10483,58.0,female,no,One year,57.0,98.98,"5,641.86",0
+C10484,64.0,male,yes,One year,33.0,71.38,"2,355.54",0
+C10485,69.0,male,no,One year,17.0,98.77,"1,679.09",0
+C10486,39.0,female,no,Month-to-month,24.0,65.225,"1,560.00",1
+C10487,28.0,male,yes,Two year,38.0,70.07,"2,662.66",0
+C10488,19.0,female,no,One year,55.0,37.66,"2,071.30",0
+C10489,27.0,female,no,Month-to-month,44.0,74.92,"3,296.48",0
+C10490,22.0,female,no,Two year,67.0,65.225,"4,355.00",0
+C10491,46.5,male,yes,One year,62.0,32.43,"2,010.66",0
+C10492,34.0,male,no,Two year,500.0,63.72,"31,860.00",0
+C10493,69.0,male,no,Two year,43.0,63.01,"2,709.43",0
+C10494,52.0,male,no,Two year,21.0,109.94,"2,308.74",0
+C10495,51.0,male,yes,One year,30.0,87.36,"2,620.80",0
+C10496,46.0,male,yes,One year,9.0,65.225,585.00,0
+C10497,68.0,female,no,Month-to-month,27.0,71.22,"1,922.94",0
+C10498,20.0,female,yes,Month-to-month,66.0,65.225,"4,290.00",0
+C10499,23.0,female,no,One year,31.0,59.93,"1,857.83",0
+C10500,44.0,male,no,Month-to-month,9.0,37.94, ,1
+C10501,42.0,male,yes,Two year,47.0,61.22,"2,877.34",0
+C10502,51.0,male,yes,Month-to-month,69.0,46.35,"3,198.15",0
+C10503,63.0,male,no,Month-to-month,62.0,65.225,"4,030.00",0
+C10504,54.0,male,yes,Month-to-month,20.0,65.225,"1,300.00",0
+C10505,33.0,female,no,Month-to-month,33.0,74.78,"2,467.74",1
+C10506,38.0,male,no,Month-to-month,38.0,20.33,772.54,0
+C10507,64.0,male,no,Month-to-month,18.0,61.93,"1,114.74",0
+C10508,46.5,female,yes,Two year,20.0,89.89,"1,797.80",1
+C10509,49.0,female,no,Month-to-month,17.0,65.225,"1,105.00",0
+C10510,51.0,female,no,Month-to-month,71.0,90.65,"6,436.15",0
+C10511,64.0,male,yes,Month-to-month,53.0,65.97,"3,496.41",1
+C10512,62.0,female,no,Month-to-month,60.0,43.87,"2,632.20",0
+C10513,46.0,male,no,Month-to-month,58.0,37.91,"2,198.78",0
+C10514,37.0,male,no,One year,69.0,73.62,"5,079.78",0
+C10515,40.0,female,no,One year,8.0,74.48,595.84,0
+C10516,43.0,female,yes,Month-to-month,63.0,97.18,"6,122.34",0
+C10517,31.0,male,yes,One year,5.0,65.225,325.00,0
+C10518,46.5,female,yes,Month-to-month,34.0,61.69,"2,097.46",0
+C10519,30.0,male,yes,Month-to-month,43.0,33.89,"1,457.27",0
+C10520,58.0,male,no,Two year,26.0,57.02,"1,482.52",0
+C10521,46.5,male,yes,Month-to-month,11.0,70.43,774.73,0
+C10522,77.0,female,no,Two year,14.0,59.95,839.30,1
+C10523,25.0,male,yes,Month-to-month,59.0,50.55,"2,982.45",0
+C10524,65.0,female,yes,Month-to-month,23.0,65.225,"1,495.00",0
+C10525,46.5,male,no,Month-to-month,23.0,52.4,"1,205.20",0
+C10526,38.0,female,yes,Month-to-month,66.0,49.3,"3,253.80",0
+C10527,28.0,female,no,Two year,11.0,72.79,800.69,0
+C10528,28.0,male,no,Month-to-month,65.0,54.95,"3,571.75",0
+C10529,250.0,male,no,Two year,66.0,71.1,"4,692.60",0
+C10530,20.0,male,yes,Two year,43.0,71.83,"3,088.69",0
+C10531,69.0,female,no,One year,12.0,36.51,438.12,0
+C10532,46.5,male,yes,Month-to-month,12.0,52.97,635.64,0
+C10533,42.0,female,no,Month-to-month,21.0,100.94,"2,119.74",0
+C10534,61.0,male,no,Month-to-month,41.0,35.95,"1,473.95",0
+C10535,79.0,female,yes,One year,11.0,15.0,165.00,0
+C10536,70.0,female,yes,Month-to-month,33.0,18.45,608.85,0
+C10537,26.0,female,yes,Two year,9.0,65.73,591.57,0
+C10538,79.0,female,yes,One year,39.0,65.77,"2,565.03",0
+C10539,58.0,male,no,Month-to-month,2.0,65.225,130.00,0
+C10540,29.0,female,no,One year,51.0,95.35,"4,862.85",0
+C10541,46.5,male,no,Month-to-month,4.0,15.0,60.00,0
+C10542,46.5,male,yes,Two year,14.0,74.9,"1,048.60",0
+C10543,46.5,female,no,Month-to-month,13.0,104.04,"1,352.52",1
+C10544,29.0,female,yes,Two year,60.0,36.81,"2,208.60",0
+C10545,72.0,female,no,Two year,4.0,55.5,222.00,1
+C10546,77.0,male,yes,Two year,31.0,46.18,"1,431.58",0
+C10547,78.0,male,yes,Month-to-month,42.0,42.64,"1,790.88",1
+C10548,77.0,male,no,Two year,37.0,56.84,"2,103.08",0
+C10549,72.0,female,yes,Month-to-month,49.0,100.69,"4,933.81",0
+C10550,46.0,male,no,One year,58.0,110.93,"6,433.94",0
+C10551,29.0,male,no,Month-to-month,28.0,56.6,"1,584.80",0
+C10552,56.0,male,yes,Month-to-month,59.0,65.225,"3,835.00",0
+C10553,31.0,male,no,Month-to-month,23.0,65.225,"1,495.00",0
+C10554,47.0,male,no,Month-to-month,70.0,108.84,"7,618.80",0
+C10555,58.0,male,no,Month-to-month,36.0,62.67,"2,256.12",0
+C10556,76.0,female,no,Two year,53.0,68.28,"3,618.84",0
+C10557,35.0,female,no,Month-to-month,63.0,74.14,"4,670.82",0
+C10559,63.0,female,no,Month-to-month,61.0,86.28,"5,263.08",0
+C10560,18.0,female,no,One year,39.0,47.32,"1,845.48",0
+C10561,53.0,male,yes,One year,4.0,89.22,356.88,0
+C10562,64.0,male,yes,Month-to-month,36.0,55.95,"2,014.20",0
+C10563,52.0,male,no,One year,13.0,52.76,685.88,0
+C10564,41.0,male,yes,Two year,64.0,87.72,"5,614.08",0
+C10565,69.0,female,yes,Two year,17.0,65.78,"1,118.26",0
+C10566,41.0,female,yes,Month-to-month,17.0,71.96,"1,223.32",0
+C10567,62.0,male,no,Month-to-month,18.0,65.35,"1,176.30",0
+C10568,46.0,female,yes,One year,46.0,73.41,"3,376.86",0
+C10569,19.0,male,no,Month-to-month,41.0,75.62,"3,100.42",1
+C10570,50.0,female,no,Two year,68.0,16.58,"1,127.44",0
+C10571,21.0,female,no,Month-to-month,30.0,81.66,"2,449.80",0
+C10572,75.0,male,yes,Two year,21.0,40.45,849.45,0
+C10573,55.0,male,no,Month-to-month,4.0,28.94,115.76,0
+C10574,41.0,female,no,Month-to-month,1.0,65.225,65.00,0
+C10575,48.0,female,no,Two year,27.0,67.1,"1,811.70",0
+C10576,56.0,male,no,Two year,66.0,47.66,"3,145.56",0
+C10577,34.0,male,yes,Two year,38.0,85.78,"3,259.64",0
+C10578,35.0,male,no,Two year,64.0,31.45,"2,012.80",0
+C10579,43.0,female,yes,Month-to-month,8.0,65.225,520.00,0
+C10580,34.0,female,no,Month-to-month,7.0,50.38,352.66,0
+C10581,64.0,female,no,Month-to-month,60.0,63.84,"3,830.40",0
+C10582,24.0,female,yes,Month-to-month,8.0,71.97, ,0
+C10583,69.0,female,no,Month-to-month,4.0,39.8,159.20,0
+C10584,39.0,female,yes,Two year,29.0,83.11,"2,410.19",0
+C10585,52.0,male,no,Month-to-month,66.0,66.58,"4,394.28",0
+C10586,27.0,female,no,Month-to-month,49.0,17.7,867.30,1
+C10587,46.5,male,yes,Month-to-month,8.0,16.04,128.32,0
+C10588,64.0,male,yes,Month-to-month,60.0,64.69,"3,881.40",0
+C10589,34.0,female,no,Month-to-month,60.0,59.48,"3,568.80",1
+C10590,26.0,female,yes,One year,57.0,65.225,"3,705.00",0
+C10591,50.0,female,no,Month-to-month,65.0,64.3,"4,179.50",0
+C10592,28.0,male,no,One year,18.0,70.64,"1,271.52",0
+C10593,37.0,female,no,Two year,70.0,88.69,"6,208.30",0
+C10594,45.0,female,yes,One year,23.0,37.22,856.06,0
+C10595,52.0,male,no,One year,57.0,35.7,"2,034.90",0
+C10596,57.0,male,no,Month-to-month,42.0,37.67,"1,582.14",0
+C10597,59.0,female,yes,Month-to-month,56.0,72.22,"4,044.32",0
+C10598,70.0,male,yes,Month-to-month,45.0,96.12,"4,325.40",0
+C10599,22.0,female,yes,Two year,46.0,54.22,"2,494.12",0
