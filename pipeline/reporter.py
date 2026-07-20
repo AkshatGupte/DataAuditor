@@ -12,8 +12,11 @@ import json
 import sys
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
+from scipy import stats as sps
 
+from tools.impact_check import _numeric
 from tools.profile import class_balance, missingness
 
 VERDICT_CHIP = {  # status colors are reserved; icon + label, never color alone
@@ -24,6 +27,56 @@ VERDICT_CHIP = {  # status colors are reserved; icon + label, never color alone
 
 
 # ---------------------------------------------------------------- metrics ---
+def _col_stats(vals: pd.Series) -> dict:
+    out = {"mean": round(float(vals.mean()), 3),
+           "std": round(float(vals.std()), 3), "skew": None}
+    if len(vals) > 2 and vals.std() > 0:
+        out["skew"] = round(float(sps.skew(vals, bias=False)), 2)
+    return out
+
+
+def _distribution_data(before: pd.DataFrame, after: pd.DataFrame,
+                       applied_fixes: list[dict]) -> tuple[list, list]:
+    """Histogram + skewness data for numeric columns an applied fix actually
+    modified, and variant-consolidation data for encoding fixes."""
+    numeric_cols, encoding_cols = [], []
+    for f in applied_fixes:
+        col = f["target_column"]
+        if f["fix_type"] == "encoding_fix":
+            encoding_cols.append(col)
+        elif f["fix_type"] in ("imputation", "dtype_conversion") or (
+                f["fix_type"] == "outlier_handling"
+                and f["method"] != "flag_column"):
+            numeric_cols.append(col)
+
+    dists = []
+    for col in dict.fromkeys(numeric_cols):  # dedupe, keep order
+        b, a = _numeric(before[col]), _numeric(after[col])
+        if len(b) < 3 or len(a) < 3 or b.min() == b.max():
+            continue
+        lo = float(min(b.min(), a.min()))
+        hi = float(max(b.max(), a.max()))
+        cb, edges = np.histogram(b, bins=18, range=(lo, hi))
+        ca, _ = np.histogram(a, bins=18, range=(lo, hi))
+        dists.append({
+            "col": col, "edges": edges.tolist(),
+            "before_counts": cb.tolist(), "after_counts": ca.tolist(),
+            "ymax": int(max(cb.max(), ca.max())) or 1,
+            "before": _col_stats(b), "after": _col_stats(a)})
+
+    cats = []
+    for col in dict.fromkeys(encoding_cols):
+        vb = before[col].value_counts().head(8)
+        va = after[col].value_counts().head(8)
+        cats.append({
+            "col": col,
+            "before": [(str(k), int(v)) for k, v in vb.items()],
+            "after": [(str(k), int(v)) for k, v in va.items()],
+            "max": int(max(vb.max(), va.max()))})
+    return dists, cats
+
+
+
 def collect(log_path: Path) -> dict:
     log = json.loads(Path(log_path).read_text())
     log.setdefault("findings", [])
@@ -46,6 +99,10 @@ def collect(log_path: Path) -> dict:
     applied = [r for r in log["execution"] if r.get("applied")]
     stale = (applied and applied[-1]["rows_after"] != len(after))
 
+    applied_fixes = [fix_by_id[r["fix_id"]] for r in applied
+                     if r["fix_id"] in fix_by_id]
+    dists, cats = _distribution_data(before, after, applied_fixes)
+
     return {
         "log": log,
         "stale_warning": stale,
@@ -61,7 +118,9 @@ def collect(log_path: Path) -> dict:
             (cb := target and class_balance(before, target)) and cb.proportions,
             (ca := target and class_balance(after, target)) and ca.proportions),
         "verdicts": verdicts,
-        "applied": [r for r in log["execution"] if r.get("applied")],
+        "applied": applied,
+        "dists": dists,
+        "cats": cats,
     }
 
 
@@ -109,6 +168,15 @@ def render_md(m: dict) -> str:
               "| Column | Before | After |", "|---|---|---|"]
     for col, b, a in m["missing_by_col"]:
         lines.append(f"| `{col}` | {b}% | {a}% |")
+
+    if m["dists"]:
+        lines += ["", "### Distribution changes in modified columns", "",
+                  "| Column | Mean | Std | Skewness |", "|---|---|---|---|"]
+        for d in m["dists"]:
+            b, a = d["before"], d["after"]
+            lines.append(
+                f"| `{d['col']}` | {b['mean']} → {a['mean']} | "
+                f"{b['std']} → {a['std']} | {b['skew']} → {a['skew']} |")
 
     lines += ["", "## Applied fixes (in order)", "",
               "| Step | Fix | Rows |", "|---|---|---|"]
@@ -199,8 +267,110 @@ code { font-size: 12.5px; background: var(--page); padding: 1px 5px;
 .seg.c1 { background: var(--s1); }
 .seg.c2 { background: var(--s2); }
 .arrow { color: var(--muted); }
+.histblock { margin: 18px 0 6px; }
+.histblock h3 { font-size: 14px; margin-bottom: 2px; }
+.histblock .skewline { font-size: 12.5px; color: var(--ink-2);
+  margin-bottom: 8px; }
+.histpair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.histpanel .cap { font-size: 12px; color: var(--muted); margin-bottom: 2px; }
+.hist { width: 100%; height: auto; display: block; }
+.statline { font-size: 11.5px; color: var(--muted); margin-top: 2px;
+  font-variant-numeric: tabular-nums; }
+.xlabels { display: flex; justify-content: space-between; font-size: 11px;
+  color: var(--muted); }
+.catblock { margin: 16px 0 4px; }
+.catblock h3 { font-size: 14px; margin-bottom: 8px; }
+.catrow { display: grid; grid-template-columns: 110px 1fr 52px; gap: 10px;
+  align-items: center; margin: 4px 0; font-size: 12.5px; }
+.catrow .lbl { color: var(--ink-2); text-align: right;
+  overflow-wrap: anywhere; }
+.catrow .bartrack { height: 14px; }
+.catrow .bar { height: 100%; border-radius: 0 3px 3px 0; }
+.catrow .cnt { color: var(--muted); font-variant-numeric: tabular-nums; }
+.catcap { font-size: 12px; color: var(--muted); margin: 10px 0 4px; }
 footer { color: var(--muted); font-size: 12.5px; }
 """
+
+
+def _hist_svg(counts: list[int], edges: list[float], ymax: int,
+              color: str, col: str, label: str) -> str:
+    w, h, base = 320, 96, 92
+    n = len(counts)
+    step = w / n
+    bars = []
+    for i, c in enumerate(counts):
+        bh = base * c / ymax
+        bars.append(
+            f"<rect x='{i * step + 1:.1f}' y='{base - bh:.1f}' "
+            f"width='{step - 2:.1f}' height='{bh:.1f}' fill='{color}' "
+            f"rx='2'><title>{html.escape(col)} {label} "
+            f"[{edges[i]:.4g}–{edges[i + 1]:.4g}]: {c} rows</title></rect>")
+    return (f"<svg class='hist' viewBox='0 0 {w} {h}' role='img' "
+            f"aria-label='{html.escape(col)} {label} histogram'>"
+            + "".join(bars)
+            + f"<line x1='0' y1='{base}' x2='{w}' y2='{base}' "
+              f"stroke='var(--baseline)' stroke-width='1'/></svg>")
+
+
+def _histograms(m: dict) -> str:
+    if not m["dists"]:
+        return ""
+    def statline(s):
+        skew = "n/a" if s["skew"] is None else s["skew"]
+        return f"mean {s['mean']} · std {s['std']} · skew {skew}"
+    blocks = []
+    for d in m["dists"]:
+        skew_b, skew_a = d["before"]["skew"], d["after"]["skew"]
+        skew_note = ("" if skew_b is None or skew_a is None else
+                     f"skewness {skew_b} <span class='arrow'>→</span> "
+                     f"{skew_a}")
+        panels = ""
+        for label, counts, color in (
+                ("Before", d["before_counts"], "var(--s1-light)"),
+                ("After", d["after_counts"], "var(--s1)")):
+            panels += (
+                f"<div class='histpanel'><div class='cap'>{label}</div>"
+                + _hist_svg(counts, d["edges"], d["ymax"], color,
+                            d["col"], label.lower())
+                + f"<div class='xlabels'><span>{d['edges'][0]:.4g}</span>"
+                  f"<span>{d['edges'][-1]:.4g}</span></div>"
+                + f"<div class='statline'>"
+                  f"{statline(d['before' if label == 'Before' else 'after'])}"
+                  f"</div></div>")
+        blocks.append(
+            f"<div class='histblock'><h3><code>{html.escape(d['col'])}"
+            f"</code></h3><div class='skewline'>{skew_note}</div>"
+            f"<div class='histpair'>{panels}</div></div>")
+    return ("<div class='card'><h2>Distributions of modified columns — "
+            "before → after</h2><p class='sub'>Same x-scale and y-scale "
+            "on both sides, so shape changes are real, not axis tricks.</p>"
+            + "".join(blocks) + "</div>")
+
+
+def _cat_consolidation(m: dict) -> str:
+    if not m["cats"]:
+        return ""
+    blocks = []
+    for c in m["cats"]:
+        rows = ""
+        for cap, items, color in (("Raw values before", c["before"],
+                                   "var(--s1-light)"),
+                                  ("After normalization", c["after"],
+                                   "var(--s1)")):
+            rows += f"<div class='catcap'>{cap}</div>"
+            for label, count in items:
+                w = 100 * count / c["max"]
+                rows += (f"<div class='catrow'>"
+                         f"<span class='lbl'>{html.escape(label)}</span>"
+                         f"<div class='bartrack'><div class='bar' "
+                         f"style='width:{w:.1f}%;background:{color}' "
+                         f"title='{html.escape(label)}: {count} rows'>"
+                         f"</div></div>"
+                         f"<span class='cnt'>{count}</span></div>")
+        blocks.append(f"<div class='catblock'><h3><code>"
+                      f"{html.escape(c['col'])}</code></h3>{rows}</div>")
+    return ("<div class='card'><h2>Encoding fixes — variants consolidated"
+            "</h2>" + "".join(blocks) + "</div>")
 
 
 def _dumbbell(m: dict) -> str:
@@ -337,6 +507,10 @@ applied</div></div>
 
 <div class="card"><h2>Missing values by column — before → after</h2>
 {_dumbbell(m)}</div>
+
+{_histograms(m)}
+
+{_cat_consolidation(m)}
 
 <div class="card"><h2>Class balance ({html.escape(m['target'])}) —
 unchanged is the point</h2>
