@@ -72,3 +72,8 @@
 - Live validation (logs/run_20260721_002717.json): Titanic, no target, visualization intent — 11 proposed, 4 applied (all flag_column), 7 vetoed; 891 rows kept, values untouched, 869 missing cells left honestly visible; imputation vetoed citing KS p=0.0 "not acceptable for charting honest demographics". Intent visibly changed agent behavior.
 - `app.py` Streamlit UI: CSV upload with preview, dataset description box, intent picker, target dropdown (populated from the uploaded file, "(no target)" first-class), animated gradient hero/buttons/tiles, live status while agents run, KPI metrics, embedded report preview, and download buttons for HTML report / Markdown report / cleaned CSV. Smoke-tested headless (server boots, health ok, script compiles); full click-through pending a human.
 - Tests still green (18).
+
+## Post-spec: curated report charts — DONE 2026-07-21
+- Report gained before/after distribution charts (paired histograms with mean/std/skewness, shared scales) and encoding-consolidation bars, keyed off columns actually modified by applied fixes.
+- Chart inclusion is CURATED, not automatic (user requirement: "charts only when absolutely necessary"): `_chart_candidates()` computes materiality metrics per candidate (skew delta, mean/std shift %, variants consolidated, missingness change, class-balance stakes); an LLM curator (`REPORTER_MODEL`, default gpt-4o-mini) decides include/exclude with a one-line caption per included chart; `_heuristic_decisions()` is the deterministic fallback without an API key. Footer states "N shown of M candidates".
+- Validated both directions: churn run (big changes) → 6/6 charts with captions; Titanic visualization run (flag-only fixes, nothing material) → 0/1 charts, tables only.
